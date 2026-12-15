@@ -1,6 +1,5 @@
 <title>Oportunidades por Universidad</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 __BASE_CSS__
 /* Layout: tabla comparativa (scroll horizontal propio en móvil) + pestañas por universidad con 5 bloques */
@@ -27,11 +26,20 @@ __BASE_CSS__
 .emp-t .mini{font-size:.76rem;color:var(--muted);margin-top:4px;line-height:1.35}
 .emp-t .na-cell{color:var(--muted);font-size:.8rem;font-style:italic}
 .pend{background:var(--warn-soft);border-radius:10px;padding:12px 14px;font-size:.92rem}
+.ambs{display:grid;gap:var(--s-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.amb{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-5);display:flex;flex-direction:column;gap:var(--s-3);box-shadow:var(--sh-1)}
+.amb h3{all:unset;font:700 1.08rem/1.25 var(--f-display);color:var(--heading)}
+.amb ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.amb li{font-size:.9rem;display:flex;flex-direction:column;gap:2px;border-left:3px solid var(--accent-soft);padding-left:10px}
+.amb li b{font-weight:600;color:var(--heading)}
+.amb .more{margin-top:auto;font-weight:600;text-decoration:none}
 </style>
 
-<div class="wrap">
-  __NAV__
-  <header style="display:flex;flex-direction:column;gap:10px">
+__NAV__
+<main class="wrap" id="main" tabindex="-1">
+  __SUBNAV__
+  <header class="hero">
+    <span class="eyebrow">Proyectarse · Más allá del título</span>
     <h1>Más allá del título</h1>
     <p class="lede">Lo que cada universidad ofrece además de la carrera: seguir a un magíster sin empezar de cero, estudiar o titularse en el extranjero, prácticas y cómo se ve en los rankings internacionales. Son datos que pesan en el CV y en las oportunidades laborales y académicas.</p>
   </header>
@@ -49,8 +57,14 @@ __BASE_CSS__
     <div class="card" id="uni" style="display:flex;flex-direction:column;gap:16px"></div>
   </section>
 
+  <section aria-labelledby="h-amb" style="display:flex;flex-direction:column;gap:var(--s-4)">
+    <div class="hero"><span class="eyebrow">Ámbitos de desempeño</span><h2 id="h-amb">Qué problemas aborda cada área</h2>
+      <p class="lede">Una guía para imaginar el trabajo: qué hace cada tipo de carrera según los perfiles de egreso oficiales. No es una promesa laboral; para datos de empleo de una carrera en particular, abre su ficha.</p></div>
+    <div class="ambs" id="ambs"></div>
+  </section>
+
   <footer id="pie"></footer>
-</div>
+</main>
 
 <script>
 const D = __DATA__;
@@ -101,5 +115,8 @@ tabs.querySelectorAll(".btn").forEach(b=>b.addEventListener("click",()=>render(b
 const h = location.hash.slice(1);
 render(D.universidades.some(u=>u.id===h) ? h : D.universidades[0].id);
 
+document.getElementById("ambs").innerHTML = (D.ambitos||[]).map(a=>`<article class="amb"><h3>${esc(a.nombre)}</h3><p class="small">${esc(a.descripcion)}</p>
+  <ul>${a.familias.map(f=>`<li><b>${esc(f.nombre)}</b><span>${esc(f.que_hace)}</span></li>`).join("")}</ul>
+  <a class="more" href="explorar.html#area=${a.id}">Ver las ${a.n_programas} carreras del área →</a></article>`).join("");
 document.getElementById("pie").innerHTML = `Datos consultados el ${D.consultado.split("-").reverse().join("-")} en fuentes oficiales de cada universidad, salvo los rankings QS (notas de prensa con la tabla oficial). Cada afirmación enlaza a su fuente. Las condiciones de doble título, intercambio y magíster cambian cada año: confirmar con la universidad antes de decidir.`;
 </script>

@@ -1,39 +1,8 @@
 <title>Rutas de Ingreso a Ingeniería</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Layout: columna de lectura de ~70ch; pestañas por universidad arriba; cada ruta = regla de semestres + reglas + salidas */
-:root{
-  --bg:#f3f6f7; --surface:#ffffff; --ink:#15212b; --muted:#566673; --line:#d5dee3;
-  --accent:#0d5f86; --accent-soft:#dcebf2;
-  --ok:#1f7a4d; --ok-soft:#dcf1e5; --warn:#a15c00; --warn-soft:#fbead1; --info:#5b4fa8; --info-soft:#e7e3f7; --na:#6b7680; --na-soft:#e7ebee;
-  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
-  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f171d; --surface:#16222a; --ink:#e4ecf0; --muted:#9aabb6; --line:#2a3a45;
-  --accent:#6cb8dd; --accent-soft:#18394a;
-  --ok:#6fcf9b; --ok-soft:#173a29; --warn:#f0b35c; --warn-soft:#3d2c12; --info:#b0a6f0; --info-soft:#2a2547; --na:#a3adb5; --na-soft:#26323a;
-  color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0f171d; --surface:#16222a; --ink:#e4ecf0; --muted:#9aabb6; --line:#2a3a45;
-  --accent:#6cb8dd; --accent-soft:#18394a;
-  --ok:#6fcf9b; --ok-soft:#173a29; --warn:#f0b35c; --warn-soft:#3d2c12; --info:#b0a6f0; --info-soft:#2a2547; --na:#a3adb5; --na-soft:#26323a;
-  color-scheme:dark}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--f-body);
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
-.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
-h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
-h1{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:700}
-h2{font-size:1.4rem;font-weight:700}
-h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-family:var(--f-body);font-weight:600}
-p{margin:0}
-.lede{color:var(--muted);max-width:68ch}
-a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+__BASE_CSS__
 
 .legend{display:flex;flex-wrap:wrap;gap:8px}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:.85rem;font-weight:600;white-space:nowrap}
@@ -44,7 +13,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .m-no_informado{color:var(--na);background:var(--na-soft)}
 
 .tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:10px}
-.tab{font:600 .95rem var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.tab{font:600 .95rem var(--f-body);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:var(--r-md);padding:0 14px;min-height:var(--tap);cursor:pointer;display:flex;align-items:center;gap:7px}
 .tab .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
 .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .tab[aria-selected="true"] .dot{background:var(--surface)}
@@ -122,9 +91,11 @@ footer{font-size:.82rem;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.route{animation:in .25s ease-out}@keyframes in{from{transform:translateY(4px)}to{transform:none}}}
 </style>
 
-<div class="wrap">
-  __NAV__
-  <header style="display:flex;flex-direction:column;gap:10px">
+__NAV__
+<main class="wrap" id="main" tabindex="-1">
+  __SUBNAV__
+  <header class="hero">
+    <span class="eyebrow">Postular · Rutas de ingreso</span>
     <h1>¿Cómo se llega a una ingeniería?</h1>
     <p class="lede">En varias universidades no se postula a una carrera específica sino a un <b>plan común</b>: unos semestres compartidos y después se elige la especialidad. Lo que cambia entre universidades es <b>cuándo</b> se elige y <b>si hay cupos</b>. Elige una universidad para ver su ruta.</p>
     <div class="legend" aria-label="Cómo se asigna la especialidad">
@@ -139,7 +110,7 @@ footer{font-size:.82rem;color:var(--muted)}
   <section id="route" aria-live="polite"></section>
 
   <footer>Datos consultados en fuentes oficiales el <span id="fecha"></span>. Cada ruta indica sus fuentes. Empleabilidad e ingresos: <a href="https://www.mifuturo.cl/mi-futuro-buscadores/" target="_blank" rel="noopener">Mi Futuro 2025-2026 (Mineduc)</a>, por carrera y universidad sin distinguir sede; empleabilidad al 1.er año de titulación e ingreso promedio mensual bruto al 4.º año. Los cupos y reglas pueden cambiar cada año; confirmar con la universidad antes de postular.</footer>
-</div>
+</main>
 
 <script>
 const DATA = __DATA__;

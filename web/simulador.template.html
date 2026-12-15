@@ -1,64 +1,109 @@
 <title>Simulador de Ingreso</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 __BASE_CSS__
-form.inputs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
-form.inputs label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600}
-form.inputs label span{font-weight:400;color:var(--muted);font-size:.75rem}
-form.inputs input{font:500 1.05rem var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;font-variant-numeric:tabular-nums}
+/* Layout: escritorio = formulario + explicación de la fórmula lado a lado; resultados en tabla.
+   Móvil = una columna; resultados como tarjetas. La lógica de cálculo no cambió respecto de v0.7. */
+.simtop{display:grid;gap:var(--s-4);align-items:start}
+@media (min-width:1000px){.simtop{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+form.inputs{display:flex;flex-direction:column;gap:var(--s-4)}
+form.inputs fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s-3)}
+form.inputs legend{font:600 .72rem var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px;padding:0}
+form.inputs label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-weight:600;color:var(--heading)}
+form.inputs label span{font-weight:400;color:var(--muted);font-size:.78rem}
+form.inputs input{font:600 1.1rem var(--f-body);font-variant-numeric:tabular-nums;width:100%}
 form.inputs input:invalid{border-color:var(--bad)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.sum{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);display:flex;flex-direction:column;gap:2px}
-.sum b{font:700 1.6rem var(--f-display);font-variant-numeric:tabular-nums}
-.sum[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
-.sum.ok b{color:var(--ok)} .sum.warn b{color:var(--warn)} .sum.bad b{color:var(--bad)} .sum.na b{color:var(--na)}
-.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.9rem}
-.filters select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
-.diff.pos{color:var(--ok)} .diff.neg{color:var(--bad)}
-.req{font-size:.78rem;color:var(--bad);margin-top:3px}
+#estado:empty{display:none}
+.formula{font:600 .92rem/1.6 var(--f-body);background:var(--surface-2);border-radius:var(--r-md);padding:12px 14px;color:var(--heading)}
+.formula small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.cats{display:grid;gap:6px;font-size:.88rem}
+.cats div{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.sum{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;background:var(--surface);display:flex;flex-direction:column;gap:2px;min-height:var(--tap)}
+.sum:hover{border-color:var(--accent)}
+.sum:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sum b{font:700 1.6rem var(--f-display);font-variant-numeric:tabular-nums;color:var(--heading)}
+.sum span{font-size:.82rem;color:var(--muted)}
+.sum[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-soft)}
+.sum.ok b{color:var(--ok)} .sum.warn b{color:var(--warn)} .sum.bad b{color:var(--bad)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:.9rem}
+.filters label{display:inline-flex;gap:8px;align-items:center;color:var(--muted);max-width:100%}
+.filters select{max-width:100%;min-width:0}
+@media (max-width:767px){.filters label{display:flex;flex-direction:column;align-items:stretch;width:100%}.filters select{width:100%}}
+.diff.pos{color:var(--ok);font-weight:600} .diff.neg{color:var(--bad);font-weight:600}
+.req{font-size:.8rem;color:var(--bad);margin-top:3px}
 .how{font-size:.78rem;color:var(--muted);margin-top:3px}
-.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem}
+th .badge{margin-left:6px;text-transform:uppercase}
+.rcards{display:none}
+@media (max-width:767px){
+  .rtable{display:none}
+  .rcards{display:flex;flex-direction:column;gap:var(--s-3)}
+  .rcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;display:flex;flex-direction:column;gap:8px}
+  .rcard .h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .rcard .u{font:600 .72rem var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+  .rcard b.n{font:700 1rem/1.3 var(--f-display);color:var(--heading)}
+  .rcard dl{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0;font-size:.86rem;text-align:left}
+  .rcard dt{color:var(--muted);font-size:.74rem}
+  .rcard dd{margin:0;font-variant-numeric:tabular-nums;font-weight:600}
+}
 </style>
 
-<div class="wrap">
-  __NAV__
-  <header style="display:flex;flex-direction:column;gap:10px">
+__NAV__
+<main class="wrap" id="main" tabindex="-1">
+  __SUBNAV__
+  <header class="hero">
+    <span class="eyebrow">Postular · Simulador</span>
     <h1>Simulador de ingreso</h1>
-    <p class="lede">Ingresa tus puntajes y el simulador calcula tu <b>puntaje ponderado</b> en cada carrera con las ponderaciones oficiales de la <b>Admisión 2027</b>, revisa los requisitos mínimos y lo compara con el <b>puntaje de corte de la Admisión 2026</b>, el último proceso con resultados.</p>
+    <p class="lede">Ingresa tus puntajes y verás tu <b>puntaje ponderado estimado</b> en cada carrera, con las ponderaciones oficiales de la <b>Admisión 2027</b>, si cumples los requisitos mínimos y cómo se compara con el <b>corte histórico de la Admisión 2026</b>.</p>
   </header>
 
-  <section class="card">
-    <h3>Tus puntajes (escala 100 a 1.000)</h3>
-    <form class="inputs" id="form" autocomplete="off">
-      <label for="i-nem">NEM<span>Puntaje NEM, no la nota</span><input id="i-nem" type="number" min="100" max="1000" step="0.5" inputmode="decimal"></label>
-      <label for="i-ranking">Ranking<span>Puntaje ranking</span><input id="i-ranking" type="number" min="100" max="1000" step="0.5" inputmode="decimal"></label>
-      <label for="i-cl">Comp. Lectora<span>PAES CL</span><input id="i-cl" type="number" min="100" max="1000" step="0.5" inputmode="decimal"></label>
-      <label for="i-m1">Matemática 1<span>PAES M1</span><input id="i-m1" type="number" min="100" max="1000" step="0.5" inputmode="decimal"></label>
-      <label for="i-m2">Matemática 2<span>PAES M2 (si la rendiste)</span><input id="i-m2" type="number" min="100" max="1000" step="0.5" inputmode="decimal"></label>
-      <label for="i-ciencias">Ciencias<span>Si la rendiste</span><input id="i-ciencias" type="number" min="100" max="1000" step="0.5" inputmode="decimal"></label>
-      <label for="i-hyc">Historia y Cs. Soc.<span>Si la rendiste</span><input id="i-hyc" type="number" min="100" max="1000" step="0.5" inputmode="decimal"></label>
-    </form>
-    <div class="actions">
-      <button class="btn primary" type="button" id="calc">Calcular</button>
-      <button class="btn" type="button" id="ej">Cargar ejemplo</button>
-      <button class="btn" type="button" id="limpiar">Limpiar</button>
-      <span class="small" id="estado"></span>
-    </div>
-  </section>
+  <div class="simtop">
+    <section class="card" aria-labelledby="h-form">
+      <h2 id="h-form" style="font-size:1.15rem">Tus puntajes <span class="small" style="font:400 .85rem var(--f-body)">(escala 100 a 1.000)</span></h2>
+      <form class="inputs" id="form" autocomplete="off">
+        <fieldset><legend>Enseñanza media</legend>
+          <label for="i-nem">NEM<span>Puntaje NEM, no la nota</span><input id="i-nem" type="number" min="100" max="1000" step="0.5" inputmode="decimal" required></label>
+          <label for="i-ranking">Ranking<span>Puntaje ranking</span><input id="i-ranking" type="number" min="100" max="1000" step="0.5" inputmode="decimal" required></label>
+        </fieldset>
+        <fieldset><legend>PAES obligatorias</legend>
+          <label for="i-cl">Competencia Lectora<span>PAES CL</span><input id="i-cl" type="number" min="100" max="1000" step="0.5" inputmode="decimal" required></label>
+          <label for="i-m1">Matemática 1<span>PAES M1</span><input id="i-m1" type="number" min="100" max="1000" step="0.5" inputmode="decimal" required></label>
+        </fieldset>
+        <fieldset><legend>PAES electivas (si las rendiste)</legend>
+          <label for="i-m2">Matemática 2<span>Exigida en muchas ingenierías</span><input id="i-m2" type="number" min="100" max="1000" step="0.5" inputmode="decimal"></label>
+          <label for="i-ciencias">Ciencias<span>PAES Ciencias</span><input id="i-ciencias" type="number" min="100" max="1000" step="0.5" inputmode="decimal"></label>
+          <label for="i-hyc">Historia y Cs. Sociales<span>PAES Historia</span><input id="i-hyc" type="number" min="100" max="1000" step="0.5" inputmode="decimal"></label>
+        </fieldset>
+      </form>
+      <div class="actions">
+        <button class="btn primary" type="button" id="calc">Calcular</button>
+        <button class="btn" type="button" id="ej">Cargar ejemplo</button>
+        <button class="btn ghost" type="button" id="limpiar">Limpiar</button>
+      </div>
+      <p class="callout warn" id="estado" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-como">
+      <h2 id="h-como" style="font-size:1.15rem">Cómo se calcula</h2>
+      <p class="formula">Ponderado = Σ (puntaje × ponderación de la carrera)<small>Ponderaciones y requisitos: Oferta Definitiva DEMRE, Admisión 2027 <span class="badge oficial">Fuente oficial</span></small></p>
+      <ul class="clean small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px">
+        <li>Si la carrera acepta “Historia o Ciencias”, se usa la mayor de las dos.</li>
+        <li>Si pondera Matemática 2, hay que haberla rendido.</li>
+        <li>Se revisan el ponderado mínimo y el promedio mínimo entre Competencia Lectora y M1.</li>
+      </ul>
+      <div class="cats" aria-label="Qué significa cada resultado">
+        <div><span class="pill p-ok">Alcanzable</span><span>Igualas o superas el corte 2026.</span></div>
+        <div><span class="pill p-warn">Te falta poco</span><span>Hasta 25 puntos bajo el corte.</span></div>
+        <div><span class="pill p-bad">Difícil</span><span>Entre 25 y 60 puntos bajo.</span></div>
+        <div><span class="pill p-bad">Muy difícil</span><span>Más de 60 puntos bajo.</span></div>
+      </div>
+      <p class="small"><span class="badge estimacion">Estimación</span> El resultado es una referencia, no una garantía: el corte es <span class="badge historico">Histórico · Admisión 2026</span> y cambia cada año (a veces más de 30 puntos) según cuántos postulan y las vacantes. Cada universidad publica una medida distinta (último matriculado, último seleccionado o puntaje mínimo de selección). En planes comunes, el corte es el de la puerta de entrada; en la USM la especialidad se asigna después según el primer año.</p>
+    </section>
+  </div>
 
   <section id="res" aria-live="polite"></section>
-
-  <details class="card" style="gap:8px">
-    <summary style="cursor:pointer;font-weight:600">¿Cómo se calcula y qué tan confiable es?</summary>
-    <p class="small" style="max-width:78ch">Puntaje ponderado = suma de cada puntaje por su ponderación (Admisión 2027, DEMRE). Cuando la carrera acepta "Historia o Ciencias", se usa la mayor de las dos. Si la carrera pondera M2, se exige haberla rendido.</p>
-    <p class="small" style="max-width:78ch">Requisitos: puntaje ponderado mínimo de postulación y promedio mínimo entre Competencia Lectora y M1, ambos según la oferta DEMRE 2027.</p>
-    <p class="small" style="max-width:78ch">Categorías frente al corte 2026: <b>Alcanzable</b> si igualas o superas el corte; <b>Te falta poco</b> si estás hasta 25 puntos bajo; <b>Difícil</b> entre 25 y 60 puntos bajo; <b>Muy difícil</b> a más de 60. Los cortes cambian cada año (en algunas carreras más de 30 puntos de un año a otro), dependen de cuántas personas postulan y de las vacantes, y cada universidad publica una medida distinta (último matriculado, último seleccionado o puntaje mínimo de selección). Úsalo como referencia, no como garantía.</p>
-    <p class="small" style="max-width:78ch">En las carreras con plan común, el corte es el de la puerta de entrada; en la USM, además, la especialidad se asigna después según el rendimiento del primer año.</p>
-  </details>
-  <footer id="pie"></footer>
-</div>
+  <footer class="pie" id="pie"></footer>
+</main>
 
 <script>
 const D = __DATA__;
@@ -115,25 +160,35 @@ function calcular(){
   try{ localStorage.setItem("sim-resultado", JSON.stringify(Object.fromEntries(res.map(r=>[r.p.id,r.cat])))) }catch(e){}
   pintar(res);
 }
+
 function pintar(res){
   const cuenta = k => res.filter(r=>r.cat===k).length;
   const areaSel = document.getElementById("f-area")?.value || "todas", uniSel = document.getElementById("f-uni")?.value || "todas";
   const vis = res.filter(r=>(filtroCat==="todas"||r.cat===filtroCat)&&(areaSel==="todas"||r.p.areas.includes(areaSel))&&(uniSel==="todas"||r.p.universidad_id===uniSel))
                  .sort((a,b)=> (b.diff??-9999)-(a.diff??-9999) || (b.ponderado??0)-(a.ponderado??0));
   const sum = (k,cls)=>`<button class="sum ${cls}" type="button" data-cat="${k}" aria-pressed="${filtroCat===k}"><b>${k==="todas"?res.length:cuenta(k)}</b><span>${k==="todas"?"Todas":CAT[k].t}</span></button>`;
+  const ficha = p => `explorar.html#c=${encodeURIComponent(p.id)}`;
+  const nombre = p => `<a href="${ficha(p)}">${esc(p.nombre)}</a>${p.plan_comun?` <span class="tag pc">${p.universidad_id==="uc"?"Licenciatura + título":"Plan común"}</span>`:""}`;
+  const subir = r => { const m1w=r.p.ponderaciones.m1; return r.diff!=null && r.diff<0 && m1w ? `<div class="how">≈ +${Math.ceil(-r.diff*100/m1w)} pts en M1 (pondera ${m1w}%)</div>` : ""; };
+  const diffTxt = r => `<span class="diff ${r.diff==null?"":r.diff>=0?"pos":"neg"}">${r.diff==null?"—":(r.diff>0?"+":"")+f1(r.diff)}</span>`;
+  const notas = r => `${r.problemas.map(x=>`<div class="req">${esc(x)}</div>`).join("")}${r.p.corte_2026&&!r.p.corte_2026.oficial?` <span class="badge secundaria">Fuente secundaria</span>`:""}${empSim(r.p.empleo)}`;
   document.getElementById("res").innerHTML = `<div class="card fade">
-    <div><h2>Resultados</h2><p class="small" style="margin-top:4px">Ponderaciones y requisitos: ${esc(D.bases.ponderaciones)}. Cortes: ${esc(D.bases.cortes)}.</p></div>
-    <div class="summary">${sum("todas","")}${sum("ok","ok")}${sum("poco","warn")}${sum("dificil","bad")}${sum("muy","bad")}${sum("sin","na")}${sum("req","na")}</div>
+    <div style="display:flex;flex-direction:column;gap:4px"><h2>Resultados <span class="badge estimacion">Estimación</span></h2><p class="small">Ponderaciones y requisitos: ${esc(D.bases.ponderaciones)}. Cortes: ${esc(D.bases.cortes)}.</p></div>
+    <div class="summary" role="group" aria-label="Filtrar por resultado">${sum("todas","")}${sum("ok","ok")}${sum("poco","warn")}${sum("dificil","bad")}${sum("muy","bad")}${sum("sin","na")}${sum("req","na")}</div>
     <div class="filters"><label>Área <select id="f-area"><option value="todas">Todas</option>${D.areas.map(a=>`<option value="${a.id}" ${a.id===areaSel?"selected":""}>${esc(a.nombre)}</option>`).join("")}</select></label>
-      <label>Universidad <select id="f-uni"><option value="todas">Todas</option>${Object.entries(UNI).filter(([k])=>D.foco.includes(k)).map(([k,v])=>`<option value="${k}" ${k===uniSel?"selected":""}>${v}</option>`).join("")}</select></label></div>
-    <div class="tablewrap"><table class="data"><thead><tr><th>Universidad</th><th>Carrera</th><th class="num">Tu ponderado</th><th class="num">Corte 2026</th><th class="num">Diferencia</th><th>Estado</th></tr></thead><tbody>${
-      vis.map(r=>{const p=r.p,c=p.corte_2026; const m1w=p.ponderaciones.m1;
-        const subir = r.diff!=null && r.diff<0 && m1w ? `<div class="how">≈ +${Math.ceil(-r.diff*100/m1w)} pts en M1 (pondera ${m1w}%)</div>` : "";
-        return `<tr><td><b>${UNI[p.universidad_id]}</b></td><td>${esc(p.nombre)}${p.plan_comun?` <span class="small">(${p.universidad_id==="uc"?"licenciatura + título":"plan común"})</span>`:""}${r.problemas.map(x=>`<div class="req">${esc(x)}</div>`).join("")}${c&&!c.oficial?`<div class="src">Corte de fuente secundaria</div>`:""}${empSim(p.empleo)}</td>
+      <label>Universidad <select id="f-uni"><option value="todas">Todas</option>${Object.entries(UNI).filter(([k])=>D.foco.includes(k)).map(([k,v])=>`<option value="${k}" ${k===uniSel?"selected":""}>${v}</option>`).join("")}</select></label>
+      <span class="small">${vis.length} de ${res.length} carreras</span></div>
+    <div class="tablewrap rtable"><table class="data"><thead><tr><th>Universidad</th><th>Carrera</th><th class="num">Tu ponderado</th><th class="num">Corte <span class="badge historico">2026</span></th><th class="num">Diferencia</th><th>Resultado</th></tr></thead><tbody>${
+      vis.map(r=>{const p=r.p,c=p.corte_2026;
+        return `<tr><td><b>${UNI[p.universidad_id]}</b></td><td>${nombre(p)}${notas(r)}</td>
         <td class="num">${f1(r.ponderado)}</td><td class="num">${c?f1(c.valor):"—"}${c?`<div class="src">${esc(c.medida)}</div>`:""}</td>
-        <td class="num"><span class="diff ${r.diff==null?"":r.diff>=0?"pos":"neg"}">${r.diff==null?"—":(r.diff>0?"+":"")+f1(r.diff)}</span>${subir}</td>
+        <td class="num">${diffTxt(r)}${subir(r)}</td>
         <td><span class="pill ${CAT[r.cat].c}">${CAT[r.cat].t}</span></td></tr>`}).join("") || `<tr><td colspan="6" class="small">No hay carreras en esta combinación de filtros.</td></tr>`}</tbody></table></div>
-    <p class="small">Empleo e ingreso: Mi Futuro 2025-2026 (Mineduc). "≈ +X pts en M1" es una guía: cuántos puntos tendría que subir solo tu M1 para alcanzar el corte, manteniendo lo demás igual.</p>
+    <div class="rcards">${vis.map(r=>{const p=r.p,c=p.corte_2026;
+        return `<article class="rcard"><div class="h"><div><span class="u">${UNI[p.universidad_id]}</span><br><b class="n">${nombre(p)}</b></div><span class="pill ${CAT[r.cat].c}">${CAT[r.cat].t}</span></div>
+        <dl><div><dt>Tu ponderado</dt><dd>${f1(r.ponderado)}</dd></div><div><dt>Corte 2026</dt><dd>${c?f1(c.valor):"—"}</dd></div><div><dt>Diferencia</dt><dd>${diffTxt(r)}</dd></div></dl>
+        ${subir(r)}${notas(r)}</article>`}).join("") || `<p class="small">No hay carreras en esta combinación de filtros.</p>`}</div>
+    <p class="small">Empleo e ingreso: Mi Futuro 2025-2026 (Mineduc). “≈ +X pts en M1” es una guía: cuántos puntos tendría que subir solo tu M1 para alcanzar el corte, manteniendo lo demás igual.</p>
   </div>`;
 }
 function empSim(e){
@@ -147,9 +202,9 @@ document.addEventListener("click", e=>{ const b=e.target.closest("[data-cat]"); 
 document.addEventListener("change", e=>{ if(e.target.id==="f-area"||e.target.id==="f-uni") calcular(); });
 document.getElementById("calc").onclick = calcular;
 document.getElementById("ej").onclick = ()=>{ poner(EJEMPLO); filtroCat="todas"; calcular(); document.getElementById("estado").textContent="Puntajes de ejemplo, no son de nadie en particular."; };
-document.getElementById("limpiar").onclick = ()=>{ poner({}); document.getElementById("res").innerHTML=""; try{localStorage.removeItem("sim-puntajes");localStorage.removeItem("sim-resultado")}catch(e){} };
+document.getElementById("limpiar").onclick = ()=>{ poner({}); document.getElementById("res").innerHTML=""; document.getElementById("estado").textContent=""; try{localStorage.removeItem("sim-puntajes");localStorage.removeItem("sim-resultado")}catch(e){} };
 document.getElementById("form").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); calcular(); } });
-document.getElementById("pie").innerHTML = `Fuentes: <a href="${D.fuentes.demre}" target="_blank" rel="noopener">Oferta Definitiva DEMRE 2027</a> · ${Object.values(D.fuentes.cortes).map(f=>`<a href="${f.url}" target="_blank" rel="noopener">${esc(f.nombre)}</a>${f.oficial?"":" (secundaria)"}`).join(" · ")}. En USACH, seis carreras solo muestran la última matrícula 2025 y se usa ese dato (se indica en la fila). Las carreras sin corte publicado aparecen como "sin corte publicado". Consultado el ${D.consultado.split("-").reverse().join("-")}.`;
+document.getElementById("pie").innerHTML = `Fuentes: <a href="${D.fuentes.demre}" target="_blank" rel="noopener">Oferta Definitiva DEMRE 2027</a> · ${Object.values(D.fuentes.cortes).map(f=>`<a href="${f.url}" target="_blank" rel="noopener">${esc(f.nombre)}</a>${f.oficial?"":" (secundaria)"}`).join(" · ")}. En USACH, seis carreras solo muestran la última matrícula 2025 y se usa ese dato (se indica en la ficha de la carrera). Las carreras sin corte publicado aparecen como “Sin corte publicado”. Consultado el ${D.consultado.split("-").reverse().join("-")}. Tus puntajes se guardan solo en este navegador.`;
 let guardado=null; try{ guardado=JSON.parse(localStorage.getItem("sim-puntajes")||"null") }catch(e){}
 poner(guardado || EJEMPLO); calcular();
 if(!guardado) document.getElementById("estado").textContent="Se muestran puntajes de ejemplo. Reemplázalos por los tuyos.";

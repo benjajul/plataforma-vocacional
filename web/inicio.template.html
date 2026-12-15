@@ -1,0 +1,135 @@
+<title>Plataforma Vocacional · Ingeniería</title>
+<meta name="description" content="Explora, compara y entiende carreras de ingeniería e Ingeniería Comercial en cinco universidades de Santiago.">
+<script>
+/* Enlaces antiguos: la portada era el explorador (index.html#area-… / #uni-…). Se redirigen al explorador nuevo. */
+(()=>{const h=location.hash; if(/^#(area|uni)-/.test(h)) location.replace("explorar.html"+h);})();
+</script>
+<style>
+__BASE_CSS__
+/* Layout: portada = hero con acciones + indicadores verificados + cuatro pasos (IA del informe) + áreas + transparencia de datos */
+.hero-home{background:var(--c-brand);color:#fff;border-radius:var(--r-lg);padding:clamp(24px,5vw,56px);display:grid;gap:var(--s-6);overflow:hidden;position:relative}
+@media (min-width:1000px){.hero-home{grid-template-columns:1.25fr 1fr;align-items:center}}
+.hero-home h1{color:#fff;font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.05}
+.hero-home .eyebrow{color:#9FC0FF;font:600 .78rem var(--f-body);letter-spacing:.12em;text-transform:uppercase}
+.hero-home p{color:#D5DEEC;font-size:1.08rem;max-width:56ch}
+.hero-home .cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-home .btn{border-color:rgba(255,255,255,.4);background:transparent;color:#fff}
+.hero-home .btn:hover{background:rgba(255,255,255,.1);border-color:#fff;color:#fff}
+.hero-home .btn.primary{background:var(--c-action);border-color:var(--c-action)}
+.hero-home .btn.primary:hover{background:#2A5BD7}
+.hero-home .art{display:none}
+@media (min-width:1000px){.hero-home .art{display:block}}
+.hero-home .art svg{width:100%;height:auto;max-height:300px}
+.steps{display:grid;gap:var(--s-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-5);display:flex;flex-direction:column;gap:var(--s-3);box-shadow:var(--sh-1)}
+.step .n{font:700 .8rem var(--f-body);color:var(--accent-ink);letter-spacing:.08em;text-transform:uppercase}
+.step h2{font-size:1.2rem}
+.step p{color:var(--muted);font-size:.94rem}
+.step .links{display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.step .links a{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.step .links a::after{content:"→"}
+.areas{display:grid;gap:var(--s-3);grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.area{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);box-shadow:var(--sh-1);min-height:var(--tap)}
+.area:hover{border-color:var(--accent);box-shadow:var(--sh-2);color:var(--ink)}
+.area .ic{width:36px;height:36px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink)}
+.area b{font:700 .98rem/1.25 var(--f-display);color:var(--heading);display:block}
+.area span{font-size:.82rem;color:var(--muted)}
+.datos{display:grid;gap:var(--s-3);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.datos div{display:flex;flex-direction:column;gap:6px;font-size:.9rem}
+.cont{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+
+__NAV__
+<main class="wrap" id="main" tabindex="-1">
+  <section class="hero-home">
+    <div style="display:flex;flex-direction:column;gap:var(--s-4)">
+      <span class="eyebrow">Orientación vocacional · Ingeniería</span>
+      <h1>Encuentra tu camino en ingeniería</h1>
+      <p id="hero-p"></p>
+      <div class="cta">
+        <a class="btn primary" href="explorar.html">Explorar carreras</a>
+        <a class="btn" href="cuestionario.html">Hacer el cuestionario</a>
+        <a class="btn" href="rutas.html">Ver rutas de ingreso</a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 360 260" fill="none">
+        <g stroke="#2C4A75" stroke-width="1"><path d="M0 52H360M0 104H360M0 156H360M0 208H360M72 0V260M144 0V260M216 0V260M288 0V260"/></g>
+        <path d="M30 220 C 90 220, 90 140, 150 140 S 210 60, 270 60 S 320 40, 336 36" stroke="#356AE6" stroke-width="4" stroke-linecap="round"/>
+        <path d="M150 140 C 190 140, 200 190, 250 190 S 300 170, 330 168" stroke="#8FB0FF" stroke-width="2.5" stroke-dasharray="6 7" stroke-linecap="round"/>
+        <circle cx="30" cy="220" r="9" fill="#fff"/><circle cx="150" cy="140" r="8" fill="#356AE6" stroke="#fff" stroke-width="3"/>
+        <circle cx="270" cy="60" r="8" fill="#356AE6" stroke="#fff" stroke-width="3"/><circle cx="336" cy="36" r="10" fill="#20A486" stroke="#fff" stroke-width="3"/>
+        <circle cx="330" cy="168" r="7" fill="#142D4E" stroke="#8FB0FF" stroke-width="2.5"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="La plataforma en cifras" id="stats"></section>
+
+  <section aria-labelledby="h-pasos" style="display:flex;flex-direction:column;gap:var(--s-4)">
+    <div class="hero"><span class="eyebrow">Cómo usarla</span><h2 id="h-pasos">Cuatro pasos, en el orden que te sirva</h2></div>
+    <div class="steps">
+      <article class="step"><span class="n">1 · Explorar</span><h2>Conoce las carreras</h2><p>Busca por nombre o área, filtra por universidad, abre la ficha de cada carrera y compara hasta tres lado a lado.</p>
+        <div class="links"><a href="explorar.html">Explorar carreras</a></div></article>
+      <article class="step"><span class="n">2 · Orientarse</span><h2>Reconoce tus intereses</h2><p>Un cuestionario de 17 preguntas cotidianas y el análisis de las habilidades que piden los perfiles de egreso.</p>
+        <div class="links"><a href="cuestionario.html">Hacer el cuestionario</a><a href="habilidades.html">Ver habilidades por carrera</a></div></article>
+      <article class="step"><span class="n">3 · Postular</span><h2>Entiende cómo se entra</h2><p>Planes comunes y especialidades, requisitos y un simulador que compara tu puntaje con los cortes del año anterior.</p>
+        <div class="links"><a href="rutas.html">Rutas de ingreso</a><a href="simulador.html">Simular mi puntaje</a></div></article>
+      <article class="step"><span class="n">4 · Proyectarse</span><h2>Mira más allá del título</h2><p>Empleabilidad, ingresos, magíster, doble título, intercambios y prácticas de cada universidad.</p>
+        <div class="links"><a href="oportunidades.html">Más allá del título</a></div></article>
+    </div>
+  </section>
+
+  <section id="seguir" hidden></section>
+
+  <section aria-labelledby="h-areas" style="display:flex;flex-direction:column;gap:var(--s-4)">
+    <div class="hero"><span class="eyebrow">Explorar por área</span><h2 id="h-areas">Siete áreas de la ingeniería</h2>
+      <p class="lede">Agrupan carreras emparentadas por el tipo de problema que resuelven y las habilidades que comparten.</p></div>
+    <div class="areas" id="areas"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-datos">
+    <h2 id="h-datos">De dónde vienen los datos</h2>
+    <div class="datos" id="datos"></div>
+    <p class="small">Cuando un dato no existe se indica “Sin información publicada”; no se completa con estimaciones. Los resultados históricos (cortes) no son requisitos del proceso vigente.</p>
+  </section>
+  <footer class="pie">Plataforma de orientación vocacional construida a partir de fuentes públicas. No reemplaza la información oficial de cada universidad ni del DEMRE: confirma siempre antes de postular.</footer>
+</main>
+
+<script>
+const D = __DATA__;
+const esc = s => String(s ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ICON = {
+  gestion:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', computacion:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>',
+  exactas:'<path d="M17 4H7l6 8-6 8h10"/>', energia:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  infraestructura:'<path d="M2 20h20M4 20V10l8-6 8 6v10M9 20v-6h6v6"/>', minerales:'<path d="M2 20l7-12 4 6 3-4 6 10z"/>',
+  vida:'<path d="M5 19c0-9 6-14 15-15-1 9-6 15-15 15zM5 19l8-8"/>'};
+const icon = id => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[id]||""}</svg>`;
+const nUni = D.foco.length, nProg = D.programas.length, nCorte = D.programas.filter(p=>p.corte_2026).length;
+document.getElementById("hero-p").textContent = `Descubre, entiende y compara ${nProg} carreras de ingeniería e Ingeniería Comercial en ${nUni} universidades de Santiago, con datos oficiales de admisión, empleabilidad y planes de estudio.`;
+// Indicadores calculados desde los datos publicados (no escritos a mano)
+document.getElementById("stats").innerHTML = [
+  [nProg, "carreras de ingeniería y negocios"], [nUni, "universidades de Santiago"], [D.areas.length, "áreas de la ingeniería"],
+  ["2027", "admisión vigente (vacantes y ponderaciones)"]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+document.getElementById("areas").innerHTML = D.areas.map(a=>{const n=D.programas.filter(p=>p.areas.includes(a.id)).length;
+  return `<a class="area" href="explorar.html#area=${a.id}"><span class="ic">${icon(a.id)}</span><span><b>${esc(a.nombre)}</b><span>${esc(a.descripcion)} · ${n} programas</span></span></a>`}).join("");
+const B = (cls,t)=>`<span class="badge ${cls}">${t}</span>`;
+document.getElementById("datos").innerHTML = `
+  <div>${B("vigente","Vigente · Admisión 2027")}<span>Vacantes, ponderaciones y requisitos mínimos de la <a href="${D.fuentes.demre}" target="_blank" rel="noopener">Oferta Definitiva DEMRE</a>.</span></div>
+  <div>${B("historico","Histórico · Admisión 2026")}<span>Puntajes de corte de ${nCorte} de ${nProg} carreras, publicados por cada universidad (algunos de fuentes secundarias, marcadas).</span></div>
+  <div>${B("oficial","Fuente oficial")}<span>Empleabilidad, ingresos y duración real: ${esc(D.empleo_fuente?.fuente||"Mi Futuro (Mineduc)")}.</span></div>
+  <div>${B("oficial","Fuente oficial")}<span>Perfiles de egreso y planes de estudio de cada universidad. Consultado el ${D.consultado.split("-").reverse().join("-")}.</span></div>`;
+// Continuidad: retomar lo que la persona dejó a medias (todo vive solo en este navegador)
+(()=>{ let fav=[], cmp=[], q={}, sim=null;
+  try{ fav=JSON.parse(localStorage.getItem("favoritos")||"[]"); cmp=JSON.parse(localStorage.getItem("comparar")||"[]"); q=JSON.parse(localStorage.getItem("cuestionario")||"{}"); sim=localStorage.getItem("sim-puntajes"); }catch(e){}
+  const ids = new Set(D.programas.map(p=>p.id)); fav=fav.filter(x=>ids.has(x)); cmp=cmp.filter(x=>ids.has(x));
+  const items = [];
+  if (fav.length) items.push(`<a class="chip" href="explorar.html#fav=1">★ ${fav.length} favorito${fav.length>1?"s":""}</a>`);
+  if (cmp.length>1) items.push(`<a class="chip" href="explorar.html#cmp=${cmp.join(",")}">Comparación en curso (${cmp.length})</a>`);
+  const nq = Object.keys(q).length; if (nq) items.push(`<a class="chip" href="cuestionario.html">Cuestionario: ${nq} de 17 respondidas</a>`);
+  if (sim) items.push(`<a class="chip" href="simulador.html">Tu última simulación</a>`);
+  if (!items.length) return;
+  const s=document.getElementById("seguir"); s.hidden=false; s.className="card";
+  s.innerHTML = `<h2 style="font-size:1.1rem">Continúa donde quedaste</h2><div class="cont">${items.join("")}</div><p class="src">Se guarda solo en este navegador.</p>`;
+})();
+</script>

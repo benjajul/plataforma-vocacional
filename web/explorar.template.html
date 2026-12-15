@@ -1,131 +1,552 @@
-<title>Explorar Ingenierías</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<title>Explorar carreras</title>
 <style>
 __BASE_CSS__
-.modes{display:flex;gap:6px;flex-wrap:wrap}
-.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-.area{all:unset;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
-.area b{font-family:var(--f-display);font-size:1rem;line-height:1.2}
-.area span{font-size:.78rem;color:var(--muted)}
-.area[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
-.unis{display:flex;flex-wrap:wrap;gap:6px}
-.filters{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;font-size:.9rem}
-.filters input[type=search]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0;width:16rem;max-width:100%}
-.fam{display:flex;flex-direction:column;gap:10px}
-.famhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:baseline}
-.famhead h2{font-size:1.2rem}
-.prog-name{font-weight:600;line-height:1.3}
-.pond{font:500 .72rem var(--f-mono);color:var(--muted);margin-top:3px;white-space:normal}
-.tag{font:500 .66rem var(--f-mono);text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted);margin-left:4px;white-space:nowrap;vertical-align:1px}
-.tag.pc{color:var(--info);border-color:var(--info)}
-.sec{color:var(--warn)}
-.empty{padding:16px;color:var(--muted)}
+/* Layout: escritorio ≥1200 = panel de filtros lateral + grilla de 3 columnas; tablet = filtros desplegables + 2 columnas;
+   móvil = una columna y filtros en panel desplegable. Ficha y comparador se abren en la misma página (ruta en el hash)
+   para conservar filtros, búsqueda y posición al volver. */
+#vista{display:flex;flex-direction:column;gap:var(--s-6)}
+#aviso:empty{display:none}
+.fgrid{display:flex;flex-direction:column;gap:var(--s-4)}
+.areas{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:var(--s-3);overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory}
+@media (min-width:1200px){.areas{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);grid-auto-columns:auto;overflow:visible}}
+.acard{all:unset;box-sizing:border-box;cursor:pointer;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-height:var(--tap);box-shadow:var(--sh-1);transition:border-color .15s,box-shadow .15s}
+.acard:hover{border-color:var(--accent);box-shadow:var(--sh-2)}
+.acard:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.acard[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
+.acard .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink)}
+.acard[aria-pressed="true"] .ic{background:var(--c-action);color:#fff}
+.acard b{font:700 .98rem/1.25 var(--f-display);color:var(--heading)}
+.acard span{font-size:.8rem;color:var(--muted)}
+.layout{display:grid;gap:var(--s-6);align-items:start}
+@media (min-width:1200px){.layout{grid-template-columns:270px minmax(0,1fr)}}
+.fpanel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-4);box-shadow:var(--sh-1)}
+@media (min-width:1200px){.fpanel{position:sticky;top:calc(var(--header-h) + 16px);max-height:calc(100vh - var(--header-h) - 32px);overflow:auto}}
+.fpanel fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.fpanel legend{font:600 .72rem var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px;padding:0}
+.fpanel select,.fpanel input[type=search]{width:100%}
+.ftoggle{display:none}
+@media (max-width:1199px){
+  .ftoggle{display:inline-flex}
+  .fgrid{flex-direction:row;flex-wrap:wrap}
+  .fgrid fieldset{flex:1 1 220px}
+  .fpanel{display:none}
+  .fpanel[data-show="true"]{display:flex}
+  .fpanel .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s-4)}
+}
+.searchrow{display:flex;gap:var(--s-2);flex-wrap:wrap;align-items:center}
+.searchrow input[type=search]{flex:1 1 260px}
+.resbar{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);align-items:center;justify-content:space-between}
+.resbar .count{font:600 1rem var(--f-display);color:var(--heading)}
+.resbar label{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted)}
+.activef{display:flex;flex-wrap:wrap;gap:6px}
+.grid{display:grid;gap:var(--s-4);grid-template-columns:1fr}
+@media (min-width:768px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1360px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.areahead{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-4) var(--s-5);display:flex;flex-direction:column;gap:var(--s-3)}
+.fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s-3)}
+.fams div{font-size:.88rem;display:flex;flex-direction:column;gap:2px}
+.fams b{font-weight:600;color:var(--heading)}
+/* Career Card */
+.ccard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-3);box-shadow:var(--sh-1);min-width:0}
+.ccard:hover{box-shadow:var(--sh-2)}
+.ccard .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ccard .uni{font:600 .74rem var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+.ccard h3{all:unset;font:700 1.06rem/1.3 var(--f-display);color:var(--heading);display:block}
+.ccard .tags{display:flex;flex-wrap:wrap;gap:4px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:.88rem;align-items:baseline}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-variant-numeric:tabular-nums;min-width:0}
+.kv dd .badge{margin-left:4px}
+.pond{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ccard .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:var(--s-2);border-top:1px solid var(--line)}
+.ccard .acts .btn{flex:1 1 auto}
+.fav{all:unset;box-sizing:border-box;cursor:pointer;width:var(--tap);height:var(--tap);display:grid;place-items:center;border-radius:var(--r-md);color:var(--muted);flex:none}
+.fav:hover{background:var(--surface-2)}
+.fav:focus-visible{outline:3px solid var(--accent)}
+.fav[aria-pressed="true"]{color:var(--c-amber)}
+.fav[aria-pressed="true"] svg path{fill:currentColor}
+.empty{padding:var(--s-8) var(--s-4);text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--r-lg);display:flex;flex-direction:column;gap:var(--s-3);align-items:center}
+/* Comparador: bandeja */
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--surface);border-top:1px solid var(--line);box-shadow:var(--sh-3);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.tray .in{max-width:var(--w-page);margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.tray .sel{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 300px}
+.tray .sel .chip{max-width:260px}
+.tray .sel .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tray .x{all:unset;cursor:pointer;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;color:var(--muted)}
+.tray .x:hover{background:var(--surface-2)}
+body.has-tray main{padding-bottom:120px}
+@media (max-width:767px){.tray .sel{display:none}.tray .in{flex-wrap:nowrap}.tray .in > b{flex:1}}
+/* Ficha (Career Detail) */
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.88rem}
+.dhead{display:flex;flex-direction:column;gap:var(--s-3)}
+.dhead .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dhead .acts{display:flex;gap:8px;flex-wrap:wrap}
+.anchors{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+@media (min-width:768px){.anchors{top:var(--header-h)}}
+.anchors a{white-space:nowrap;display:inline-flex;align-items:center;min-height:var(--tap);padding:0 12px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.92rem}
+.anchors a:hover{color:var(--heading)}
+.dsec{display:flex;flex-direction:column;gap:var(--s-3)}
+.dsec > h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.two{display:grid;gap:var(--s-4);grid-template-columns:1fr}
+@media (min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-4) var(--s-5);display:flex;flex-direction:column;gap:var(--s-3)}
+.block .bh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.block .bh b{font:700 1rem var(--f-display);color:var(--heading)}
+.wbar{display:grid;grid-template-columns:7.5rem 1fr 3rem;gap:10px;align-items:center;font-size:.86rem}
+.wbar .t{height:10px;background:var(--surface-2);border-radius:5px;overflow:hidden}
+.wbar .t i{display:block;height:100%;background:var(--c-action);border-radius:5px}
+.wbar .v{text-align:right;font-variant-numeric:tabular-nums}
+.skills{display:flex;flex-wrap:wrap;gap:6px}
+ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+/* Comparación */
+.cmpgrid{display:none}
+table.cmp th[scope=row]{white-space:normal;min-width:10rem;background:var(--surface);text-transform:none;letter-spacing:0;font:600 .86rem var(--f-body);color:var(--muted)}
+table.cmp td{min-width:13rem}
+table.cmp thead th{text-transform:none;letter-spacing:0;font:700 .95rem/1.3 var(--f-display);color:var(--heading);white-space:normal;vertical-align:bottom}
+@media (max-width:767px){
+  .cmptable{display:none}
+  .cmpgrid{display:flex;flex-direction:column;gap:var(--s-3)}
+  .cmprow{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+  .cmprow > b{font:600 .72rem var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+  .cmprow div{display:grid;grid-template-columns:minmax(0,9rem) 1fr;gap:8px;font-size:.9rem}
+  .cmprow div span:first-child{color:var(--accent-ink);font-weight:600}
+}
 </style>
 
-<div class="wrap">
-  __NAV__
-  <header style="display:flex;flex-direction:column;gap:10px">
-    <h1>Explorar ingenierías</h1>
-    <p class="lede">52 carreras de ingeniería e Ingeniería Comercial en 5 universidades de Santiago: U. de Chile, UC, USM, USACH y UDP. Navega por <b>área</b> (carreras emparentadas por lo que hacen) o por <b>universidad</b>. Para cada carrera: vacantes y ponderaciones de la Admisión 2027, y el puntaje de corte y matriculados de la Admisión 2026 cuando la universidad los publica.</p>
-  </header>
-
-  <div class="modes" role="group" aria-label="Forma de navegar">
-    <button class="btn" id="m-area" type="button">Por área de ingeniería</button>
-    <button class="btn" id="m-uni" type="button">Por universidad</button>
-  </div>
-
-  <div id="selector"></div>
-  <div class="filters">
-    <label><input type="checkbox" id="f-m2"> Solo carreras que piden M2</label>
-    <label><input type="checkbox" id="f-civil"> Solo ingenierías civiles y planes comunes</label>
-    <input type="search" id="f-q" placeholder="Buscar carrera…" aria-label="Buscar carrera">
-  </div>
-  <section id="lista" aria-live="polite"></section>
-
-  <footer id="pie"></footer>
-</div>
+__NAV__
+<main class="wrap" id="main" tabindex="-1">
+  <div id="vista"></div>
+  <footer class="pie" id="pie"></footer>
+</main>
+<div class="tray" id="tray" hidden></div>
 
 <script>
 const D = __DATA__;
-const UNI = {uc:"UC",uchile:"U. de Chile",usm:"USM",usach:"USACH",unab:"UNAB",udp:"UDP",uai:"UAI",udd:"UDD"};
+const UNI = {uc:"UC",uchile:"U. de Chile",usm:"USM",usach:"USACH",udp:"UDP"};
+const UNIS = D.foco.filter(u=>UNI[u]);
 const esc = s => String(s ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt = n => n==null ? "—" : Number(n).toLocaleString("es-CL",{minimumFractionDigits: n%1?1:0, maximumFractionDigits:2});
+const pctE = x => x==null ? null : Math.round(x*100)+"%";
+const mm = x => String(Math.round(x*10)/10).replace(".",",");
 const AREA = Object.fromEntries(D.areas.map(a=>[a.id,a]));
 const FAM = Object.fromEntries(D.familias.map(f=>[f.id,f]));
-let state = {modo:"area", area:"gestion", uni:"uchile"};
-try{ Object.assign(state, JSON.parse(localStorage.getItem("explorar")||"{}")) }catch(e){}
-const h = location.hash.slice(1);
-if (h.startsWith("area-") && AREA[h.slice(5)]) Object.assign(state,{modo:"area",area:h.slice(5)});
-if (h.startsWith("uni-") && UNI[h.slice(4)]) Object.assign(state,{modo:"uni",uni:h.slice(4)});
+const PROG = Object.fromEntries(D.programas.map(p=>[p.id,p]));
+const fecha = iso => iso.split("-").reverse().join("-");
 
+/* Íconos de área (trazo simple, decorativos) */
+const ICON = {
+  gestion:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  computacion:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>',
+  exactas:'<path d="M17 4H7l6 8-6 8h10"/>',
+  energia:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  infraestructura:'<path d="M2 20h20M4 20V10l8-6 8 6v10M9 20v-6h6v6"/>',
+  minerales:'<path d="M2 20l7-12 4 6 3-4 6 10z"/>',
+  vida:'<path d="M5 19c0-9 6-14 15-15-1 9-6 15-15 15zM5 19l8-8"/>'
+};
+const icon = id => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[id]||""}</svg>`;
+const STAR = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+
+/* ---------- Estado: filtros en la URL (#…) y en la sesión, para conservar contexto al ir y volver ---------- */
+const DEF = {q:"", area:"", uni:[], civil:false, m2:false, fav:false, orden:"area"};
+let F = {...DEF}, ruta = {c:null, cmp:null};
+function leerHash(){
+  const h = location.hash.slice(1);
+  F = {...DEF}; ruta = {c:null, cmp:null};
+  if (!h) { try{ Object.assign(F, JSON.parse(sessionStorage.getItem("explorar-filtros")||"{}")) }catch(e){} return; }
+  if (h.startsWith("area-") && AREA[h.slice(5)]) { F.area = h.slice(5); return; }   // enlaces antiguos
+  if (h.startsWith("uni-") && UNI[h.slice(4)]) { F.uni = [h.slice(4)]; return; }
+  const u = new URLSearchParams(h);
+  F.q = u.get("q")||""; F.area = AREA[u.get("area")] ? u.get("area") : "";
+  F.uni = (u.get("uni")||"").split(",").filter(x=>UNI[x]);
+  F.civil = u.get("civil")==="1"; F.m2 = u.get("m2")==="1"; F.fav = u.get("fav")==="1";
+  F.orden = ["area","nombre","corte_desc","corte_asc","vacantes","empleo"].includes(u.get("orden")) ? u.get("orden") : "area";
+  if (PROG[u.get("c")]) ruta.c = u.get("c");
+  if (u.get("cmp")) ruta.cmp = u.get("cmp").split(",").filter(x=>PROG[x]).slice(0,3);
+}
+function hashDe(f, r={}){
+  const u = new URLSearchParams();
+  if (f.q) u.set("q", f.q); if (f.area) u.set("area", f.area); if (f.uni.length) u.set("uni", f.uni.join(","));
+  if (f.civil) u.set("civil","1"); if (f.m2) u.set("m2","1"); if (f.fav) u.set("fav","1"); if (f.orden!=="area") u.set("orden", f.orden);
+  if (r.c) u.set("c", r.c); if (r.cmp && r.cmp.length) u.set("cmp", r.cmp.join(","));
+  return "#" + u.toString();
+}
+function guardarFiltros(){ try{ sessionStorage.setItem("explorar-filtros", JSON.stringify(F)) }catch(e){} }
+function ir(r, push){            // cambia de vista (ficha, comparación, lista) agregando historial
+  const h = hashDe(F, r);
+  if (push) history.pushState(null, "", h); else history.replaceState(null, "", h);
+  ruta = {c:r.c||null, cmp:r.cmp||null}; pintar();
+}
+
+/* ---------- Favoritos y selección para comparar (solo en este navegador) ---------- */
+const store = {
+  get(k, d){ try{ return JSON.parse(localStorage.getItem(k)||"null") ?? d }catch(e){ return d } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
+};
+let FAVS = store.get("favoritos", []).filter(x=>PROG[x]);
+let CMP = store.get("comparar", []).filter(x=>PROG[x]).slice(0,3);
+const esFav = id => FAVS.includes(id), enCmp = id => CMP.includes(id);
+function toggleFav(id){ FAVS = esFav(id) ? FAVS.filter(x=>x!==id) : [...FAVS, id]; store.set("favoritos", FAVS); }
+function toggleCmp(id){
+  if (enCmp(id)) CMP = CMP.filter(x=>x!==id);
+  else if (CMP.length < 3) CMP = [...CMP, id];
+  else { aviso("Puedes comparar hasta 3 carreras. Quita una para agregar otra."); return false; }
+  store.set("comparar", CMP); return true;
+}
+let avisoT; function aviso(t){ const el=document.getElementById("aviso"); if(!el) return; el.textContent=t; clearTimeout(avisoT); avisoT=setTimeout(()=>el.textContent="",5000); }
+
+/* ---------- Datos: helpers de presentación con estado de procedencia ---------- */
+function badge(tipo){
+  const T = {oficial:"Fuente oficial", vigente:"Vigente · Admisión 2027", historico:"Histórico · Admisión 2026", secundaria:"Fuente secundaria",
+             nodisp:"Sin información publicada", miFuturo:"Fuente oficial · Mi Futuro 2025-2026", actualizacion:"En actualización"};
+  const cls = tipo==="miFuturo" ? "oficial" : tipo;
+  return `<span class="badge ${cls}">${T[tipo]}</span>`;
+}
+const nodisp = () => `<span class="small">Sin información publicada</span>`;
 function pondTxt(p){
   const w=p.ponderaciones; if(!w) return "";
-  const parts=[["NEM",w.nem],["Rank",w.ranking],["CL",w.cl],["M1",w.m1]];
-  if (w.hyc && w.ciencias) parts.push(["Hist. o Cs.", w.hyc]); else { if(w.hyc) parts.push(["Hist.",w.hyc]); if(w.ciencias) parts.push(["Cs.",w.ciencias]); }
+  const parts=[["NEM",w.nem],["Ranking",w.ranking],["CL",w.cl],["M1",w.m1]];
+  if (p.hyc_o_ciencias) parts.push(["Hist. o Cs.", w.hyc]); else { if(w.hyc) parts.push(["Historia",w.hyc]); if(w.ciencias) parts.push(["Ciencias",w.ciencias]); }
   if (w.m2) parts.push(["M2",w.m2]);
   return parts.filter(x=>x[1]).map(([k,v])=>`${k} ${v}%`).join(" · ");
 }
-function filtrar(ps){
-  const q = document.getElementById("f-q").value.trim().toLowerCase();
-  return ps.filter(p => (!document.getElementById("f-m2").checked || p.exige_m2)
-    && (!document.getElementById("f-civil").checked || p.categoria==="ing_civil" || p.categoria==="plan_comun")
-    && (!q || (p.nombre+" "+UNI[p.universidad_id]).toLowerCase().includes(q)));
+function pondFilas(p){
+  const w=p.ponderaciones; if(!w) return [];
+  const r=[["NEM",w.nem],["Ranking",w.ranking],["Comp. Lectora",w.cl],["Matemática 1",w.m1]];
+  if (p.hyc_o_ciencias) r.push(["Historia o Ciencias",w.hyc]); else { if(w.hyc) r.push(["Historia",w.hyc]); if(w.ciencias) r.push(["Ciencias",w.ciencias]); }
+  if (w.m2) r.push(["Matemática 2",w.m2]);
+  return r.filter(x=>x[1]);
 }
-const pctE = x => x==null ? "s/i" : Math.round(x*100)+"%";
-const mm = x => String(Math.round(x*10)/10).replace(".",",");
-const ingE = e => e.ingreso_4_min_mm==null ? "s/i" : e.ingreso_4_max_mm==null ? `Más de $${mm(e.ingreso_4_min_mm)} M` : `$${mm(e.ingreso_4_min_mm)}–${mm(e.ingreso_4_max_mm)} M`;
-function empleoCelda(e){
-  if(!e) return `<span class="small">Sin dato</span>`;
-  if(e.rango){
-    const ing = e.ingreso_4_min_mm==null ? "s/i" : `$${mm(e.ingreso_4_min_mm)}–${e.ingreso_abierto?"más de "+mm(e.ingreso_4_max_mm):mm(e.ingreso_4_max_mm)} M`;
-    return `${pctE(e.empleabilidad_1_min)}–${pctE(e.empleabilidad_1_max)}<div class="src">${ing} · rango de ${e.n_salidas_con_dato} especialidades</div><div class="src"><a href="rutas.html">ver cada una</a></div>`;
-  }
-  return `${pctE(e.empleabilidad_1)}<div class="src">${ingE(e)} al 4.º año</div>${e.duracion_real_sem?`<div class="src">Duración real: ${mm(e.duracion_real_sem)} sem.</div>`:""}${e.nota?`<div class="src" style="max-width:22ch">${esc(e.nota)}</div>`:""}`;
+function corteTxt(p, largo){
+  const c=p.corte_2026; if(!c) return nodisp();
+  const anio = c.anio && c.anio!==2026 ? ` (${c.anio})` : "";
+  return `<b class="num">${fmt(c.valor)}</b>${largo?"":anio}${largo?` <span class="small">· ${esc(c.medida)}</span>`:""}${c.oficial?"":" "+badge("secundaria")}`;
 }
-function tabla(ps, mostrarUni){
-  if (!ps.length) return `<div class="empty">No hay carreras con estos filtros.</div>`;
-  return `<div class="tablewrap"><table class="data"><thead><tr>${mostrarUni?"<th>Universidad</th>":""}<th>Carrera</th><th class="num">Vacantes 2027</th><th class="num">Corte 2026</th><th class="num">Ingresaron 2026</th><th class="num">Mínimos para postular</th><th>M2</th><th title="Mi Futuro 2025-2026: empleabilidad al 1.er año e ingreso promedio mensual bruto al 4.º año de titulación">Empleo 1.er año<br>e ingreso</th></tr></thead><tbody>${
-    ps.map(p=>{const c=p.corte_2026;
-      const tags=(p.plan_comun?`<span class="tag pc">${p.universidad_id==="uc"?"Licenciatura + título":"Plan común"}</span>`:"")+(p.categoria==="ing_no_civil"?`<span class="tag">No civil</span>`:"");
-      const corte=c?`<span title="${esc(c.medida)} · ${esc(c.fuente)}">${fmt(c.valor)}</span>${c.oficial?"":`<span class="sec" title="Fuente secundaria: ${esc(c.fuente)}"> *</span>`}<div class="src">${esc(c.medida)}</div>${c.nota?`<div class="src" style="max-width:24ch">${esc(c.nota)}</div>`:""}`:`<span class="small">No publicado</span>`;
-      const ing=c&&c.ingresaron?`${fmt(c.ingresaron)}<div class="src">${esc(c.ingresaron_medida)}</div>`:`<span class="small">No publicado</span>`;
-      const mins=[p.puntaje_ponderado_minimo?`Ponderado ${p.puntaje_ponderado_minimo}`:null, p.promedio_cl_m1_minimo?`CL+M1 ${p.promedio_cl_m1_minimo}`:null].filter(Boolean).join("<br>")||"—";
-      return `<tr>${mostrarUni?`<td><b>${UNI[p.universidad_id]}</b></td>`:""}<td><div class="prog-name">${esc(p.nombre)}${tags}</div><div class="pond">${esc(pondTxt(p))}</div><div class="src">Código ${esc(Array.isArray(p.codigo)?p.codigo.join(" / "):p.codigo)}${p.campus?" · "+esc(p.campus):""}</div></td>
-      <td class="num">${fmt(p.vacantes_2027)}</td><td class="num">${corte}</td><td class="num">${ing}</td><td class="num small">${mins}</td><td>${p.exige_m2?"Sí":"No"}</td><td style="min-width:9rem;max-width:12rem">${empleoCelda(p.empleo)}</td></tr>`}).join("")}</tbody></table></div>`;
+function empleo1(p){
+  const e=p.empleo; if(!e) return null;
+  if (e.rango) return e.empleabilidad_1_min==null ? null : `${pctE(e.empleabilidad_1_min)}–${pctE(e.empleabilidad_1_max)}`;
+  return pctE(e.empleabilidad_1);
 }
-function render(){
-  try{ localStorage.setItem("explorar", JSON.stringify(state)) }catch(e){}
-  document.getElementById("m-area").setAttribute("aria-pressed", state.modo==="area");
-  document.getElementById("m-uni").setAttribute("aria-pressed", state.modo==="uni");
-  const sel = document.getElementById("selector"), lista = document.getElementById("lista");
-  if (state.modo==="area"){
-    sel.innerHTML = `<div class="areas">${D.areas.map(a=>{const n=D.programas.filter(p=>p.areas.includes(a.id)).length;
-      return `<button class="area" type="button" data-area="${a.id}" aria-pressed="${a.id===state.area}"><b>${esc(a.nombre)}</b><span>${a.familias.length} tipo${a.familias.length>1?"s":""} de carrera · ${n} programas</span></button>`}).join("")}</div>`;
-    const a = AREA[state.area];
-    const vinc = a.vinculadas.map(v=>`<button class="chip" type="button" data-area="${v}" style="cursor:pointer">${esc(AREA[v].nombre)}</button>`).join(" ");
-    lista.innerHTML = `<div class="card fade"><div><h2>${esc(a.nombre)}</h2><p style="margin-top:6px">${esc(a.descripcion)}</p></div>
-      <p class="small">Áreas vinculadas: ${vinc}</p>
-      ${a.familias.map(fid=>{const f=FAM[fid]; const ps=filtrar(D.programas.filter(p=>p.familias.includes(fid))).sort((x,y)=>UNI[x.universidad_id].localeCompare(UNI[y.universidad_id]));
-        return `<div class="fam"><div class="famhead"><h2>${esc(f.nombre)}</h2><a class="small" href="habilidades.html#fam-${f.id}">Ver habilidades de esta carrera</a></div><p class="small" style="max-width:75ch">${esc(f.que_hace)}</p>${tabla(ps,true)}</div>`}).join("")}</div>`;
-    location.replace("#area-"+state.area);
-  } else {
-    sel.innerHTML = `<div class="unis">${Object.keys(UNI).filter(u=>D.foco.includes(u)).map(u=>`<button class="btn" type="button" data-uni="${u}" aria-pressed="${u===state.uni}">${UNI[u]}</button>`).join("")}</div>`;
-    const ps = D.programas.filter(p=>p.universidad_id===state.uni);
-    lista.innerHTML = `<div class="card fade"><div><h2>${esc(D.universidades[state.uni])}</h2><p class="small" style="margin-top:4px">${ps.length} carreras en el alcance del proyecto. Las carreras que llevan a varias áreas (planes comunes) aparecen en cada una.</p></div>
-      ${D.areas.map(a=>{const qs=filtrar(ps.filter(p=>p.areas.includes(a.id))); if(!qs.length) return "";
-        return `<div class="fam"><div class="famhead"><h2>${esc(a.nombre)}</h2><button class="chip" type="button" data-area="${a.id}" style="cursor:pointer">Comparar con otras universidades</button></div>${tabla(qs,false)}</div>`}).join("")}</div>`;
-    location.replace("#uni-"+state.uni);
-  }
+function ingreso(e){
+  if(!e) return null;
+  if (e.rango) return e.ingreso_4_min_mm==null ? null : `$${mm(e.ingreso_4_min_mm)}–${e.ingreso_abierto?"más de "+mm(e.ingreso_4_max_mm):mm(e.ingreso_4_max_mm)} M`;
+  return e.ingreso_4_min_mm==null ? null : e.ingreso_4_max_mm==null ? `Más de $${mm(e.ingreso_4_min_mm)} M` : `$${mm(e.ingreso_4_min_mm)}–${mm(e.ingreso_4_max_mm)} M`;
 }
+const tipoTxt = p => p.plan_comun ? (p.universidad_id==="uc" ? "Licenciatura + título" : "Plan común") : p.categoria==="ing_no_civil" ? "Ingeniería no civil" : p.categoria==="ing_comercial" ? "Ingeniería Comercial" : p.categoria==="ing_civil" ? "Ingeniería civil" : "Otra";
+function tagsDe(p){
+  return (p.plan_comun?`<span class="tag pc">${p.universidad_id==="uc"?"Licenciatura + título":"Plan común"}</span>`:"")
+       + (p.categoria==="ing_no_civil"?`<span class="tag">No civil</span>`:"");
+}
+
+/* ---------- Filtrado y orden ---------- */
+function filtrar(){
+  const q = F.q.trim().toLowerCase();
+  const nq = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+  const qq = nq(q);
+  let ps = D.programas.filter(p =>
+    (!F.area || p.areas.includes(F.area)) && (!F.uni.length || F.uni.includes(p.universidad_id))
+    && (!F.civil || p.categoria==="ing_civil" || p.categoria==="plan_comun") && (!F.m2 || p.exige_m2) && (!F.fav || esFav(p.id))
+    && (!qq || nq([p.nombre, UNI[p.universidad_id], D.universidades[p.universidad_id], ...p.familias.map(f=>FAM[f].nombre), ...p.areas.map(a=>AREA[a].nombre), ...(p.especialidades||[])].join(" ")).includes(qq)));
+  const ordArea = p => D.areas.findIndex(a=>a.id===p.areas[0])*100 + D.familias.findIndex(f=>f.id===p.familias[0]);
+  const by = {
+    area:(a,b)=>ordArea(a)-ordArea(b) || UNI[a.universidad_id].localeCompare(UNI[b.universidad_id]) || a.nombre.localeCompare(b.nombre),
+    nombre:(a,b)=>a.nombre.localeCompare(b.nombre,"es") || UNI[a.universidad_id].localeCompare(UNI[b.universidad_id]),
+    corte_desc:(a,b)=>(b.corte_2026?.valor??-1)-(a.corte_2026?.valor??-1),
+    corte_asc:(a,b)=>(a.corte_2026?.valor??9999)-(b.corte_2026?.valor??9999),
+    vacantes:(a,b)=>(b.vacantes_2027??-1)-(a.vacantes_2027??-1),
+    empleo:(a,b)=>((b.empleo?.empleabilidad_1 ?? b.empleo?.empleabilidad_1_max) ?? -1)-((a.empleo?.empleabilidad_1 ?? a.empleo?.empleabilidad_1_max) ?? -1)
+  };
+  return ps.sort(by[F.orden]);
+}
+const nFiltros = () => (F.q?1:0)+(F.area?1:0)+F.uni.length+(F.civil?1:0)+(F.m2?1:0)+(F.fav?1:0);
+
+/* ---------- Vista: lista ---------- */
+function card(p){
+  const e1 = empleo1(p);
+  return `<article class="ccard" data-id="${p.id}">
+    <div class="top"><div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+      <span class="uni">${esc(UNI[p.universidad_id])}${p.campus?` · ${esc(p.campus)}`:""}</span>
+      <h3><a href="${hashDe(F,{c:p.id})}" data-open="${p.id}" style="color:inherit;text-decoration:none">${esc(p.nombre)}</a></h3>
+      <div class="tags">${tagsDe(p)}${p.areas.map(a=>`<span class="tag">${esc(AREA[a].nombre.split(",")[0])}</span>`).join("")}</div></div>
+      <button class="fav" type="button" data-fav="${p.id}" aria-pressed="${esFav(p.id)}" aria-label="${esFav(p.id)?"Quitar de":"Guardar en"} favoritos: ${esc(p.nombre)}, ${esc(UNI[p.universidad_id])}" title="Guardar en favoritos">${STAR}</button></div>
+    <dl class="kv">
+      <dt>Vacantes 2027</dt><dd><b class="num">${fmt(p.vacantes_2027)}</b></dd>
+      <dt>Corte 2026</dt><dd>${corteTxt(p,false)}</dd>
+      <dt>Empleo 1.er año</dt><dd>${e1?`<b class="num">${e1}</b>${p.empleo?.rango?` <span class="small">según especialidad</span>`:""}`:nodisp()}</dd>
+    </dl>
+    <p class="pond" title="Ponderaciones Admisión 2027">${esc(pondTxt(p))}</p>
+    <div class="acts">
+      <a class="btn sm primary" href="${hashDe(F,{c:p.id})}" data-open="${p.id}">Ver carrera</a>
+      <button class="btn sm" type="button" data-cmp="${p.id}" aria-pressed="${enCmp(p.id)}">${enCmp(p.id)?"En comparación ✓":"Comparar"}</button>
+    </div></article>`;
+}
+function panelFiltros(){
+  const nf = nFiltros();
+  return `<aside class="fpanel" id="fpanel" aria-label="Filtros" data-show="${sessionStorage.getItem("explorar-fpanel")==="1"}">
+    <div class="fgrid">
+    <fieldset><legend>Área</legend>
+      <select id="f-area" aria-label="Área"><option value="">Todas las áreas</option>${D.areas.map(a=>`<option value="${a.id}" ${F.area===a.id?"selected":""}>${esc(a.nombre)}</option>`).join("")}</select></fieldset>
+    <fieldset><legend>Universidad</legend>
+      ${UNIS.map(u=>`<label class="check"><input type="checkbox" data-funi="${u}" ${F.uni.includes(u)?"checked":""}> ${esc(D.universidades[u])}</label>`).join("")}</fieldset>
+    <fieldset><legend>Tipo de carrera</legend>
+      <label class="check"><input type="checkbox" id="f-civil" ${F.civil?"checked":""}> Solo ingenierías civiles y planes comunes</label>
+      <label class="check"><input type="checkbox" id="f-m2" ${F.m2?"checked":""}> Solo las que piden Matemática 2</label>
+      <label class="check"><input type="checkbox" id="f-fav" ${F.fav?"checked":""}> Solo mis favoritos (${FAVS.length})</label></fieldset>
+    </div>
+    ${FAVS.length?`<p class="src">Tus favoritos y la selección para comparar se guardan solo en este navegador.</p>`:""}
+    <button class="btn" type="button" id="limpiar" ${nf?"":"disabled"}>Limpiar filtros${nf?` (${nf})`:""}</button>
+  </aside>`;
+}
+function vistaLista(){
+  const ps = filtrar(), a = F.area && AREA[F.area], nf = nFiltros();
+  const activos = [
+    F.area ? [`Área: ${AREA[F.area].nombre}`, "area"] : null, ...F.uni.map(u=>[UNI[u], "uni:"+u]),
+    F.civil ? ["Civiles y planes comunes","civil"] : null, F.m2 ? ["Piden M2","m2"] : null, F.fav ? ["Favoritos","fav"] : null,
+    F.q ? [`“${F.q}”`, "q"] : null].filter(Boolean);
+  return `<section class="hero">
+      <span class="eyebrow">Explorar</span>
+      <h1>Explora carreras de ingeniería</h1>
+      <p class="lede">${D.programas.length} carreras de ingeniería e Ingeniería Comercial en ${UNIS.length} universidades de Santiago. Busca, filtra por área o universidad, abre la ficha de cada carrera y compara hasta tres.</p>
+    </section>
+    <section aria-labelledby="h-areas" style="display:flex;flex-direction:column;gap:var(--s-3)">
+      <h2 id="h-areas" style="font-size:1.1rem">Explora por área</h2>
+      <div class="areas">${D.areas.map(x=>{const n=D.programas.filter(p=>p.areas.includes(x.id)).length;
+        return `<button class="acard" type="button" data-area="${x.id}" aria-pressed="${F.area===x.id}"><span class="ic">${icon(x.id)}</span><b>${esc(x.nombre)}</b><span>${x.familias.length} tipo${x.familias.length>1?"s":""} de carrera · ${n} programas</span></button>`}).join("")}</div>
+    </section>
+    <div class="searchrow">
+      <label class="vh" for="f-q">Buscar carrera</label>
+      <input type="search" id="f-q" value="${esc(F.q)}" placeholder="Buscar por carrera, disciplina o universidad (ej.: minas, datos, UC)" autocomplete="off">
+      <button class="btn ftoggle" type="button" id="ftoggle" aria-controls="fpanel" aria-expanded="${sessionStorage.getItem("explorar-fpanel")==="1"}">Filtros${nf?` (${nf})`:""}</button>
+    </div>
+    <div class="layout">
+      ${panelFiltros()}
+      <section aria-labelledby="h-res" style="display:flex;flex-direction:column;gap:var(--s-4);min-width:0">
+        <div class="resbar"><span class="count" id="h-res" aria-live="polite">${ps.length} ${ps.length===1?"carrera":"carreras"}</span>
+          <label>Ordenar por <select id="f-orden">${[["area","Área"],["nombre","Nombre (A–Z)"],["corte_desc","Corte 2026 (mayor a menor)"],["corte_asc","Corte 2026 (menor a mayor)"],["vacantes","Vacantes 2027"],["empleo","Empleabilidad"]].map(([v,t])=>`<option value="${v}" ${F.orden===v?"selected":""}>${t}</option>`).join("")}</select></label></div>
+        ${activos.length?`<div class="activef" aria-label="Filtros activos">${activos.map(([t,k])=>`<button class="chip" type="button" data-quitar="${k}" aria-label="Quitar filtro ${esc(t)}">${esc(t)} <span aria-hidden="true">×</span></button>`).join("")}</div>`:""}
+        <p class="src" id="aviso" role="status"></p>
+        ${a?`<div class="areahead fade"><div style="display:flex;gap:10px;align-items:center"><span class="acard" style="all:unset"><span class="ic" style="width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink)">${icon(a.id)}</span></span><h2>${esc(a.nombre)}</h2></div>
+          <p>${esc(a.descripcion)}</p>
+          <div class="fams">${a.familias.map(fid=>`<div><b>${esc(FAM[fid].nombre)}</b><span class="small">${esc(FAM[fid].que_hace)}</span><a class="small" href="habilidades.html#fam-${fid}">Ver habilidades</a></div>`).join("")}</div>
+          <p class="small">Áreas vinculadas: ${a.vinculadas.map(v=>`<button class="chip" type="button" data-area="${v}">${esc(AREA[v].nombre)}</button>`).join(" ")}</p></div>`:""}
+        ${ps.length?`<div class="grid">${ps.map(card).join("")}</div>`:`<div class="empty"><b>No hay carreras con estos filtros.</b><span>Prueba quitando alguno o buscando con otra palabra.</span><button class="btn" type="button" id="limpiar2">Limpiar filtros</button></div>`}
+      </section>
+    </div>`;
+}
+
+/* ---------- Vista: ficha de carrera ---------- */
+function vistaFicha(p){
+  const c=p.corte_2026, e=p.empleo, fams=p.familias.map(f=>FAM[f]), pcd=p.plan_comun_detalle;
+  const volver = `<a class="btn sm" href="${hashDe(F)}" data-volver="1">← Volver a resultados</a>`;
+  const e1=empleo1(p), ing=ingreso(e);
+  const hab = [...new Set(fams.flatMap(f=>f.distintivas))];
+  return `<nav class="crumbs" aria-label="Ruta">${volver}<span class="small">Explorar · ${esc(AREA[p.areas[0]].nombre)}</span></nav>
+  <article class="dsec" style="gap:var(--s-6)">
+    <header class="dhead fade">
+      <div class="meta"><span class="badge">${esc(UNI[p.universidad_id])}</span>${tagsDe(p)}${p.areas.map(a=>`<a class="chip" href="${hashDe({...DEF,area:a})}">${icon(a)}${esc(AREA[a].nombre)}</a>`).join("")}</div>
+      <h1>${esc(p.nombre)}</h1>
+      <p class="lede">${esc(D.universidades[p.universidad_id])}${p.facultad?` · ${esc(p.facultad)}`:""}${p.campus?` · ${/^campus/i.test(p.campus)?"":"Campus "}${esc(p.campus)}`:""}</p>
+      <div class="acts">
+        <button class="btn primary" type="button" data-cmp="${p.id}" aria-pressed="${enCmp(p.id)}">${enCmp(p.id)?"En comparación ✓":"Agregar a comparación"}</button>
+        <button class="btn" type="button" data-fav="${p.id}" aria-pressed="${esFav(p.id)}">${esFav(p.id)?"★ En favoritos":"☆ Guardar en favoritos"}</button>
+        <a class="btn ghost" href="simulador.html">Simular mi puntaje</a>
+      </div>
+      <p class="src" id="aviso" role="status"></p>
+    </header>
+    <div class="stats">
+      <div class="stat"><b>${fmt(p.vacantes_2027)}</b><span>Vacantes · Admisión 2027</span></div>
+      <div class="stat"><b>${c?fmt(c.valor):"—"}</b><span>${c?`Corte histórico ${c.anio&&c.anio!==2026?c.anio:"2026"} · ${esc(c.medida)}`:"Corte: sin información publicada"}</span></div>
+      <div class="stat"><b>${e1||"—"}</b><span>${e1?"Empleabilidad al 1.er año":"Empleabilidad: sin información publicada"}</span></div>
+      <div class="stat"><b style="font-size:1.35rem">${ing||"—"}</b><span>${ing?"Ingreso mensual al 4.º año":"Ingreso: sin información publicada"}</span></div>
+    </div>
+    <nav class="anchors" aria-label="Secciones de la ficha"><a href="#s-desc" data-ancla>Descripción</a><a href="#s-form" data-ancla>Formación</a><a href="#s-hab" data-ancla>Habilidades</a><a href="#s-lab" data-ancla>Ámbitos laborales</a><a href="#s-adm" data-ancla>Admisión</a><a href="#s-fue" data-ancla>Fuentes</a></nav>
+
+    <section class="dsec" id="s-desc"><h2>Descripción</h2>
+      ${fams.length>3
+        ? `<div class="block"><p>Es una puerta de entrada común: después eliges entre <b>${fams.length} tipos de carrera</b>. Esto es lo que hace cada uno.</p>
+            <div class="fams">${fams.map(f=>`<div><b>${esc(f.nombre)}</b><span class="small">${esc(f.que_hace)}</span><a class="small" href="habilidades.html#fam-${f.id}">Ver habilidades</a></div>`).join("")}</div></div>`
+        : fams.map(f=>`<div class="block"><div class="bh"><b>${esc(f.nombre)}</b><a class="small" href="habilidades.html#fam-${f.id}">Ver en Habilidades</a></div><p>${esc(f.que_hace)}</p>${(f.te_puede_gustar_si||[]).length?`<div class="small"><b>Te puede gustar si…</b><ul class="clean" style="margin-top:4px">${[].concat(f.te_puede_gustar_si).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}</div>`).join("")}
+      ${p.nota?`<p class="callout">${esc(p.nota)}</p>`:""}
+    </section>
+
+    <section class="dsec" id="s-form"><h2>Formación</h2>
+      <div class="two">
+        <div class="block"><div class="bh"><b>Estructura</b></div>
+          <dl class="kv">
+            <dt>Tipo</dt><dd>${esc(tipoTxt(p))}</dd>
+            ${pcd?`<dt>Plan común</dt><dd>${pcd.duracion_plan_comun_semestres?pcd.duracion_plan_comun_semestres+" semestres":"—"}</dd><dt>Duración total</dt><dd>${esc(pcd.duracion_total||"Sin información publicada")}</dd><dt>Grado</dt><dd>${esc(pcd.grado_intermedio||"Sin información publicada")}</dd>`:""}
+            <dt>Duración real</dt><dd>${e&&!e.rango&&e.duracion_real_sem?`${mm(e.duracion_real_sem)} semestres ${badge("miFuturo")}`:nodisp()}</dd>
+          </dl>
+          ${p.plan_comun?`<p class="small">Después del plan común se elige especialidad: ${p.plan_comun.n_salidas} opciones. <a href="rutas.html">Ver rutas, títulos y cupos</a>.</p>`:""}
+        </div>
+        <div class="block"><div class="bh"><b>${p.especialidades.length?"Especialidades (majors)":"Perfil de egreso oficial"}</b></div>
+          ${p.especialidades.length?`<div class="skills">${p.especialidades.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div>`:""}
+          ${p.perfiles.length?`<ul class="clean">${p.perfiles.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nombre)}</a></li>`).join("")}</ul>`:nodisp()}
+        </div>
+      </div>
+    </section>
+
+    <section class="dsec" id="s-hab"><h2>Habilidades que distinguen a esta carrera</h2>
+      <div class="block">
+        ${fams.length>3?`<p>Dependen de la especialidad que elijas después del plan común. Revisa cada tipo de carrera en <a href="habilidades.html">Habilidades por carrera</a>.</p>`
+          : hab.length?`<div class="skills">${hab.map(h=>`<span class="chip"><b>${esc(D.habilidades[h])}</b></span>`).join("")}</div>`:nodisp()}
+        <p class="small">Habilidades que aparecen en los perfiles de egreso de este tipo de carrera más que en el promedio de las ingenierías. Es una lectura de los perfiles oficiales, no una evaluación psicométrica. <a href="habilidades.html${fams[0]?"#fam-"+fams[0].id:""}">Ver el análisis completo</a> · <a href="cuestionario.html">Hacer el cuestionario</a></p>
+      </div>
+    </section>
+
+    <section class="dsec" id="s-lab"><h2>Ámbitos laborales ${e?badge("miFuturo"):""}</h2>
+      ${e?(e.rango?`<div class="block"><p>Esta es una puerta de entrada a ${e.n_salidas_con_dato} especialidades con datos. Su empleabilidad al primer año va de <b>${pctE(e.empleabilidad_1_min)}</b> a <b>${pctE(e.empleabilidad_1_max)}</b> e ingreso al cuarto año entre <b>${ingreso(e)||"s/i"}</b>.</p><p class="small"><a href="rutas.html">Ver el dato de cada especialidad en Rutas de ingreso</a></p></div>`
+        :`<div class="block"><dl class="kv">
+          <dt>Empleabilidad 1.er año</dt><dd>${pctE(e.empleabilidad_1)||"s/i"}</dd>
+          <dt>Empleabilidad 2.º año</dt><dd>${pctE(e.empleabilidad_2)||"s/i"}</dd>
+          <dt>Ingreso 4.º año</dt><dd>${ing||"s/i"}</dd>
+          <dt>Retención 1.er año</dt><dd>${pctE(e.retencion_1)||"s/i"}</dd>
+          <dt>Sigue estudiando</dt><dd>${pctE(e.continuidad_estudios)||"s/i"}</dd>
+          <dt>Duración real</dt><dd>${e.duracion_real_sem?mm(e.duracion_real_sem)+" semestres":"s/i"}</dd></dl>
+          <p class="src">${esc(e.carrera)} en Mi Futuro, datos de toda la universidad sin distinguir sede. Empleabilidad: titulados con ingresos iguales o mayores al sueldo mínimo. s/i = sin información. ${e.nota?esc(e.nota):""}</p></div>`)
+      :`<div class="block">${nodisp()}<p class="small">Mi Futuro no publica datos de esta carrera (es nueva o tiene pocos titulados). No se completa con estimaciones.</p></div>`}
+      <p class="small">Prácticas, doble título, intercambio y magíster de ${esc(UNI[p.universidad_id])}: <a href="oportunidades.html#${p.universidad_id}">Más allá del título</a>.</p>
+    </section>
+
+    <section class="dsec" id="s-adm"><h2>Admisión</h2>
+      <div class="two">
+        <div class="block"><div class="bh"><b>Proceso vigente</b>${badge("vigente")}</div>
+          <dl class="kv">
+            <dt>Código DEMRE</dt><dd>${esc(Array.isArray(p.codigo)?p.codigo.join(" / "):p.codigo)}</dd>
+            <dt>Vacantes</dt><dd>${fmt(p.vacantes_2027)}</dd>
+            <dt>Matemática 2</dt><dd>${p.exige_m2?"Se exige":"No se exige"}</dd>
+            <dt>Ponderado mínimo</dt><dd>${p.puntaje_ponderado_minimo??"No exige"}</dd>
+            <dt>Promedio CL+M1 mínimo</dt><dd>${p.promedio_cl_m1_minimo??"No exige"}</dd>
+          </dl>
+          <div style="display:flex;flex-direction:column;gap:6px"><span class="small">Ponderaciones</span>
+            ${pondFilas(p).map(([k,v])=>`<div class="wbar"><span>${esc(k)}</span><span class="t" aria-hidden="true"><i style="width:${v*2}%"></i></span><span class="v">${v}%</span></div>`).join("")}</div>
+          <p class="src">${badge("oficial")} ${esc(D.bases.ponderaciones)}.</p>
+        </div>
+        <div class="block"><div class="bh"><b>Resultados anteriores</b>${badge("historico")}</div>
+          ${c?`<dl class="kv">
+            <dt>Corte</dt><dd>${corteTxt(p,true)}</dd>
+            <dt>Ingresaron</dt><dd>${c.ingresaron?`${fmt(c.ingresaron)} <span class="small">· ${esc(c.ingresaron_medida)}</span>`:nodisp()}</dd>
+            ${c.primer_matriculado?`<dt>Primer matriculado</dt><dd>${fmt(c.primer_matriculado)}</dd>`:""}
+            ${c.historico?Object.entries(c.historico).map(([y,v])=>`<dt>Corte ${esc(y)}</dt><dd>${fmt(typeof v==="object"?v.corte??v.valor:v)}</dd>`).join(""):""}
+          </dl>
+          ${c.nota?`<p class="small">${esc(c.nota)}</p>`:""}
+          <p class="src">${c.oficial?badge("oficial"):badge("secundaria")} <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.fuente)}</a>. Es un resultado de un proceso anterior, no un requisito del proceso vigente: los cortes cambian cada año.</p>`
+          :`${nodisp()}<p class="small">La universidad no publica el corte de esta carrera, o no se encontró en fuentes verificables.</p>`}
+        </div>
+      </div>
+    </section>
+
+    <section class="dsec" id="s-fue"><h2>Fuentes</h2>
+      <ul class="clean small">
+        <li><a href="${esc(D.fuentes.demre)}" target="_blank" rel="noopener">DEMRE · Oferta definitiva Admisión 2027</a> (vacantes, ponderaciones y mínimos)</li>
+        ${p.fuentes_programa.map(f=>`<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nombre)}</a></li>`).join("")}
+        ${c?`<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.fuente)}</a> (corte histórico)</li>`:""}
+        ${e&&D.empleo_fuente?`<li><a href="${esc(D.empleo_fuente.url)}" target="_blank" rel="noopener">${esc(D.empleo_fuente.fuente)}</a></li>`:""}
+      </ul>
+      <p class="src">Datos consultados el ${fecha(D.consultado)}.</p>
+    </section>
+    <div>${volver}</div>
+  </article>`;
+}
+
+/* ---------- Vista: comparación ---------- */
+const SIN = "—";   // "no pondera": se muestra, pero una fila solo de guiones se omite
+function vistaComparar(ids){
+  const ps = ids.map(id=>PROG[id]);
+  if (!ps.length) return `<div class="empty"><b>No hay carreras seleccionadas.</b><a class="btn" href="${hashDe(F)}" data-volver="1">Volver a resultados</a></div>`;
+  const campos = [
+    ["Universidad", p=>esc(D.universidades[p.universidad_id])],
+    ["Área", p=>p.areas.length>2?`${p.areas.length} áreas <span class="small">(puerta de entrada a varias especialidades)</span>`:p.areas.map(a=>esc(AREA[a].nombre)).join("<br>")],
+    ["Tipo", p=>esc(tipoTxt(p))],
+    ["Grado", p=>p.plan_comun_detalle?.grado_intermedio?esc(p.plan_comun_detalle.grado_intermedio):null],
+    ["Duración real", p=>p.empleo&&!p.empleo.rango&&p.empleo.duracion_real_sem?`${mm(p.empleo.duracion_real_sem)} semestres`:null],
+    ["Vacantes 2027", p=>p.vacantes_2027!=null?`<b class="num">${fmt(p.vacantes_2027)}</b>`:null],
+    ...["nem","ranking","cl","m1","ciencias","hyc","hyc_o","m2"].map(k=>[`Pondera ${({nem:"NEM",ranking:"Ranking",cl:"Comp. Lectora",m1:"Matemática 1",ciencias:"Ciencias",hyc:"Historia",hyc_o:"Historia o Ciencias (la mayor)",m2:"Matemática 2"})[k]}`,
+      p=>{const w=p.ponderaciones; if(!w) return null;
+         if(k==="hyc_o") return p.hyc_o_ciencias&&w.hyc?`${w.hyc}%`:SIN;
+         if((k==="hyc"||k==="ciencias")&&p.hyc_o_ciencias) return SIN;
+         return w[k]?`${w[k]}%`:SIN;}]),
+    ["Matemática 2", p=>p.exige_m2?"Se exige":"No se exige"],
+    ["Mínimos", p=>[p.puntaje_ponderado_minimo?`Ponderado ${p.puntaje_ponderado_minimo}`:null,p.promedio_cl_m1_minimo?`CL+M1 ${p.promedio_cl_m1_minimo}`:null].filter(Boolean).join("<br>")||"No exige"],
+    ["Corte histórico 2026", p=>p.corte_2026?corteTxt(p,true):null],
+    ["Empleabilidad 1.er año", p=>empleo1(p)],
+    ["Ingreso 4.º año", p=>ingreso(p.empleo)],
+  ];
+  const filas = campos.map(([k,f])=>[k, ps.map(p=>f(p))]).filter(([,vs])=>vs.some(v=>v!=null && v!==SIN));   // solo campos con algún dato
+  const cel = v => v==null ? `<span class="small">Sin información publicada</span>` : v;
+  return `<nav class="crumbs">${`<a class="btn sm" href="${hashDe(F)}" data-volver="1">← Volver a resultados</a>`}</nav>
+  <section class="hero fade"><span class="eyebrow">Comparador</span><h1>Comparar ${ps.length} ${ps.length===1?"carrera":"carreras"}</h1>
+    <p class="lede">Solo se muestran los campos con datos comparables. Vacantes y ponderaciones son del proceso vigente (Admisión 2027); el corte es un resultado histórico (Admisión 2026); empleabilidad e ingresos vienen de Mi Futuro 2025-2026.</p></section>
+  <div class="tablewrap cmptable"><table class="data cmp"><thead><tr><th scope="col"><span class="vh">Campo</span></th>${ps.map(p=>`<th scope="col"><span class="small" style="display:block;font:600 .74rem var(--f-body);color:var(--accent-ink);text-transform:uppercase;letter-spacing:.06em">${esc(UNI[p.universidad_id])}</span>${esc(p.nombre)}<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><a class="btn sm" href="${hashDe(F,{c:p.id})}" data-open="${p.id}">Ver carrera</a><button class="btn sm ghost" type="button" data-quitarcmp="${p.id}">Quitar</button></div></th>`).join("")}</tr></thead>
+    <tbody>${filas.map(([k,vs])=>`<tr><th scope="row">${esc(k)}</th>${vs.map(v=>`<td>${cel(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+  <div class="cmpgrid">
+    <div class="cmprow"><b>Carreras</b>${ps.map((p,i)=>`<div><span>${i+1}. ${esc(UNI[p.universidad_id])}</span><span>${esc(p.nombre)} · <a href="${hashDe(F,{c:p.id})}" data-open="${p.id}">ver</a> · <button class="btn ghost sm" type="button" data-quitarcmp="${p.id}" style="min-height:32px;padding:0 6px">quitar</button></span></div>`).join("")}</div>
+    ${filas.map(([k,vs])=>`<div class="cmprow"><b>${esc(k)}</b>${vs.map((v,i)=>`<div><span>${i+1}. ${esc(UNI[ps[i].universidad_id])}</span><span>${cel(v)}</span></div>`).join("")}</div>`).join("")}
+  </div>
+  ${ps.length<3?`<p class="small">Puedes agregar ${3-ps.length} más desde los resultados con el botón “Comparar”.</p>`:""}`;
+}
+
+/* ---------- Bandeja del comparador ---------- */
+function pintarBandeja(){
+  const t=document.getElementById("tray");
+  if (!CMP.length || ruta.cmp){ t.hidden=true; document.body.classList.remove("has-tray"); return; }
+  t.hidden=false; document.body.classList.add("has-tray");
+  t.innerHTML = `<div class="in"><b style="font:700 .95rem var(--f-display);color:var(--heading)">Comparar (${CMP.length}/3)</b>
+    <div class="sel">${CMP.map(id=>`<span class="chip"><span>${esc(UNI[PROG[id].universidad_id])} · ${esc(PROG[id].nombre)}</span><button class="x" type="button" data-quitarcmp="${id}" aria-label="Quitar ${esc(PROG[id].nombre)} de la comparación">×</button></span>`).join("")}</div>
+    <a class="btn primary" href="${hashDe(F,{cmp:CMP})}" data-comparar="1" ${CMP.length<2?'aria-disabled="true"':""}>${CMP.length<2?"Elige al menos 2":"Ver comparación"}</a>
+    <button class="btn ghost" type="button" id="vaciar">Vaciar</button></div>`;
+}
+
+/* ---------- Render ---------- */
+let scrollLista = 0, desdeLista = false;
+function pintar(){
+  const v=document.getElementById("vista");
+  if (ruta.c && PROG[ruta.c]) { v.innerHTML = vistaFicha(PROG[ruta.c]); document.title = `${PROG[ruta.c].nombre} · ${UNI[PROG[ruta.c].universidad_id]} · Explorar carreras`; }
+  else if (ruta.cmp) { v.innerHTML = vistaComparar(ruta.cmp); document.title = "Comparar carreras · Explorar carreras"; }
+  else { v.innerHTML = vistaLista(); document.title = "Explorar carreras"; guardarFiltros(); }
+  pintarBandeja();
+}
+function actualizar(){            // cambio de filtros: reemplaza el hash (sin crear historial) y repinta conservando el foco
+  const act = document.activeElement, id = act && act.id, pos = act && act.selectionStart;
+  history.replaceState(null, "", hashDe(F)); pintar();
+  if (id && document.getElementById(id)) { const el=document.getElementById(id); el.focus({preventScroll:true}); if (pos!=null && el.setSelectionRange) try{el.setSelectionRange(pos,pos)}catch(e){} }
+}
+
 document.addEventListener("click", e=>{
-  const a=e.target.closest("[data-area]"), u=e.target.closest("[data-uni]");
-  if (a){ Object.assign(state,{modo:"area",area:a.dataset.area}); render(); }
-  else if (u){ Object.assign(state,{modo:"uni",uni:u.dataset.uni}); render(); }
+  const t = e.target.closest("a[data-open],button[data-open],[data-volver],[data-comparar],[data-area],[data-fav],[data-cmp],[data-quitar],[data-quitarcmp],[data-ancla],#limpiar,#limpiar2,#ftoggle,#vaciar");
+  if (!t) return;
+  if (t.dataset.open){ e.preventDefault(); if(!ruta.c && !ruta.cmp){ scrollLista = window.scrollY; desdeLista = true; } ir({c:t.dataset.open}, true); window.scrollTo(0,0); document.getElementById("main").focus({preventScroll:true}); return; }
+  if (t.dataset.volver){ e.preventDefault(); if (desdeLista){ desdeLista=false; history.back(); } else { ir({}, false); window.scrollTo(0,0); } return; }
+  if (t.dataset.comparar){ e.preventDefault(); if (CMP.length<2) return; scrollLista = window.scrollY; desdeLista = true; ir({cmp:[...CMP]}, true); window.scrollTo(0,0); return; }
+  if (t.dataset.ancla!==undefined){ e.preventDefault(); const el=document.querySelector(t.getAttribute("href")); if(el){ el.scrollIntoView({block:"start"}); el.setAttribute("tabindex","-1"); el.focus({preventScroll:true}); } return; }
+  if (t.dataset.area){ F.area = F.area===t.dataset.area && t.classList.contains("acard") ? "" : t.dataset.area; actualizar(); return; }
+  if (t.dataset.fav){ toggleFav(t.dataset.fav); const y=window.scrollY; pintar(); window.scrollTo(0,y); aviso(esFav(t.dataset.fav)?"Guardada en favoritos (solo en este navegador).":"Quitada de favoritos."); return; }
+  if (t.dataset.cmp){ const ok=toggleCmp(t.dataset.cmp); if(ok){ const y=window.scrollY; pintar(); window.scrollTo(0,y); } return; }
+  if (t.dataset.quitarcmp){ CMP = CMP.filter(x=>x!==t.dataset.quitarcmp); store.set("comparar", CMP); if (ruta.cmp){ ruta.cmp = ruta.cmp.filter(x=>x!==t.dataset.quitarcmp); history.replaceState(null,"",hashDe(F,ruta)); } pintar(); return; }
+  if (t.dataset.quitar){ const k=t.dataset.quitar; if(k==="area")F.area=""; else if(k==="civil")F.civil=false; else if(k==="m2")F.m2=false; else if(k==="fav")F.fav=false; else if(k==="q")F.q=""; else if(k.startsWith("uni:"))F.uni=F.uni.filter(u=>u!==k.slice(4)); actualizar(); return; }
+  if (t.id==="limpiar"||t.id==="limpiar2"){ F={...DEF}; actualizar(); return; }
+  if (t.id==="ftoggle"){ const o = t.getAttribute("aria-expanded")!=="true"; t.setAttribute("aria-expanded", o); document.getElementById("fpanel").dataset.show = o; try{sessionStorage.setItem("explorar-fpanel", o?"1":"0")}catch(x){} return; }
+  if (t.id==="vaciar"){ CMP=[]; store.set("comparar", CMP); pintar(); return; }
 });
-document.getElementById("m-area").onclick=()=>{state.modo="area";render()};
-document.getElementById("m-uni").onclick=()=>{state.modo="uni";render()};
-["f-m2","f-civil","f-q"].forEach(id=>document.getElementById(id).addEventListener("input",render));
-document.getElementById("pie").innerHTML = `Ponderaciones, vacantes y mínimos: ${esc(D.bases.ponderaciones)} (<a href="${D.fuentes.demre}" target="_blank" rel="noopener">PDF oficial</a>). Cortes y matriculados: ${esc(D.bases.cortes)}; cada universidad publica una medida distinta (se indica bajo cada cifra). <span class="sec">*</span> = fuente secundaria. Fuentes de cortes: ${Object.values(D.fuentes.cortes).map(f=>`<a href="${f.url}" target="_blank" rel="noopener">${esc(f.nombre)}</a>`).join(" · ")}. Consultado el ${D.consultado.split("-").reverse().join("-")}.${D.empleo_fuente?` Empleabilidad e ingresos: <a href="${D.empleo_fuente.url}" target="_blank" rel="noopener">${esc(D.empleo_fuente.fuente)}</a>. ${D.empleo_fuente.notas.map(esc).join(" ")}`:""}`;
-render();
+document.addEventListener("input", e=>{
+  const t=e.target;
+  if (t.id==="f-q"){ F.q=t.value; clearTimeout(window._qT); window._qT=setTimeout(actualizar, 180); }
+});
+document.addEventListener("change", e=>{
+  const t=e.target;
+  if (t.id==="f-area") F.area=t.value;
+  else if (t.dataset.funi) F.uni = t.checked ? [...new Set([...F.uni, t.dataset.funi])] : F.uni.filter(u=>u!==t.dataset.funi);
+  else if (t.id==="f-civil") F.civil=t.checked; else if (t.id==="f-m2") F.m2=t.checked; else if (t.id==="f-fav") F.fav=t.checked;
+  else if (t.id==="f-orden") F.orden=t.value; else return;
+  actualizar();
+});
+window.addEventListener("popstate", ()=>{ const eraFicha = ruta.c || ruta.cmp; leerHash(); pintar();
+  if (eraFicha && !ruta.c && !ruta.cmp){ desdeLista=false; requestAnimationFrame(()=>window.scrollTo(0, scrollLista)); }
+  else if (ruta.c || ruta.cmp) window.scrollTo(0,0); });
+
+document.getElementById("pie").innerHTML = `${badge("vigente")} Vacantes, ponderaciones y mínimos: ${esc(D.bases.ponderaciones)} (<a href="${D.fuentes.demre}" target="_blank" rel="noopener">PDF oficial</a>).
+  ${badge("historico")} Cortes y matriculados: ${esc(D.bases.cortes)}; cada universidad publica una medida distinta. Fuentes: ${Object.values(D.fuentes.cortes).map(f=>`<a href="${f.url}" target="_blank" rel="noopener">${esc(f.nombre)}</a>${f.oficial?"":" (secundaria)"}`).join(" · ")}.
+  ${D.empleo_fuente?`Empleabilidad e ingresos: <a href="${D.empleo_fuente.url}" target="_blank" rel="noopener">${esc(D.empleo_fuente.fuente)}</a>.`:""} Consultado el ${fecha(D.consultado)}.`;
+leerHash(); if (!location.hash || location.hash.startsWith("#area-") || location.hash.startsWith("#uni-")) history.replaceState(null,"",hashDe(F,ruta));
+pintar();
 </script>

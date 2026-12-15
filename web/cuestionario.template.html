@@ -1,23 +1,30 @@
 <title>Cuestionario de Intereses</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 __BASE_CSS__
-ol.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:q}
-ol.qs li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;counter-increment:q}
+/* Layout: recorrido en 4 etapas (stepper + barra de progreso); una etapa visible a la vez; resultados al final. */
+.quiz{display:flex;flex-direction:column;gap:var(--s-4)}
+.stagehead{display:flex;flex-direction:column;gap:6px}
+.stagehead h2{font-size:1.25rem}
+.pmeta{display:flex;justify-content:space-between;gap:8px;font-size:.84rem;color:var(--muted)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.nav .r{display:flex;gap:8px;flex-wrap:wrap}
+ol.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+ol.qs li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sh-1)}
+ol.qs li[hidden]{display:none}
 ol.qs li.done{border-color:color-mix(in srgb, var(--accent) 45%, var(--line))}
 .qt{font-weight:600;line-height:1.35;display:flex;gap:10px}
-.qt::before{content:counter(q);font:500 .78rem var(--f-mono);color:var(--muted);min-width:1.4em;padding-top:2px}
+.qt::before{content:attr(data-n);font:600 .8rem var(--f-body);color:var(--accent-ink);min-width:1.6em;padding-top:3px;font-variant-numeric:tabular-nums}
+.qt{font-size:1.02rem;color:var(--heading)}
 .scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .scale label{position:relative}
 .scale input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.scale span{display:block;text-align:center;font-size:.85rem;padding:7px 4px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
-.scale input:checked + span{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+.scale span{display:flex;align-items:center;justify-content:center;min-height:var(--tap);text-align:center;font-size:.9rem;padding:4px;border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--surface);cursor:pointer}
+.scale label:hover span{border-color:var(--accent)}
+.scale input:checked + span{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 .scale input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
-.bar-sticky{position:sticky;bottom:0;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(4px);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line)}
-.prog{flex:1 1 140px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--accent)}
-.match{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface)}
+.match{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;background:var(--surface);box-shadow:var(--sh-1)}
+.chips a.chip{min-height:36px}
 .match .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
 .score{font:700 1.5rem var(--f-display);color:var(--accent);font-variant-numeric:tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -28,26 +35,32 @@ ol.qs li.done{border-color:color-mix(in srgb, var(--accent) 45%, var(--line))}
 @media (max-width:520px){.me .row{grid-template-columns:1fr 2.4rem}.me .row span:first-child{grid-column:1/-1}.scale span{font-size:.78rem}}
 </style>
 
-<div class="wrap">
-  __NAV__
-  <header style="display:flex;flex-direction:column;gap:10px">
+__NAV__
+<main class="wrap read" id="main" tabindex="-1">
+  __SUBNAV__
+  <header class="hero">
+    <span class="eyebrow">Orientarse · Cuestionario</span>
     <h1>¿Hacia dónde apuntan tus gustos?</h1>
     <p class="lede">16 preguntas sobre cosas cotidianas. No hay respuestas correctas: responde pensando en lo que de verdad disfrutas, no en lo que crees que conviene. Al final verás las áreas y carreras cuyos perfiles de egreso más se parecen a tus respuestas, y dónde se estudian.</p>
     <p class="small">Es una herramienta para explorar y conversar, no un test psicométrico validado. Toma unos 4 minutos.</p>
   </header>
 
-  <ol class="qs" id="qs"></ol>
-
-  <div class="bar-sticky">
-    <div class="prog" aria-hidden="true"><i id="pbar" style="width:0%"></i></div>
-    <span class="small" id="pcount"></span>
-    <button class="btn primary" type="button" id="ver">Ver resultados</button>
-    <button class="btn" type="button" id="reset">Empezar de nuevo</button>
-  </div>
+  <section class="card quiz" aria-labelledby="stitle">
+    <ol class="stepper" id="stepper" aria-label="Etapas del cuestionario"></ol>
+    <div class="stagehead"><span class="small" id="snum"></span><h2 id="stitle" tabindex="-1"></h2></div>
+    <div class="pmeta"><span id="pcount"></span><span id="ppct"></span></div>
+    <div class="progress" role="progressbar" aria-label="Preguntas respondidas" aria-valuemin="0" aria-valuemax="17" id="pwrap"><i id="pbar" style="width:0%"></i></div>
+    <ol class="qs" id="qs"></ol>
+    <div class="nav">
+      <button class="btn ghost" type="button" id="reset">Empezar de nuevo</button>
+      <div class="r"><button class="btn" type="button" id="prev">← Anterior</button><button class="btn primary" type="button" id="next">Siguiente →</button><button class="btn primary" type="button" id="ver" hidden>Ver resultados</button></div>
+    </div>
+    <p class="small" id="falta" role="status"></p>
+  </section>
 
   <section id="res" aria-live="polite"></section>
-  <footer>Las sugerencias comparan tus respuestas con las 15 habilidades detectadas en 95 perfiles de egreso oficiales (ver "Habilidades por carrera"). Si ya usaste el simulador, se muestra también qué tan alcanzable es cada carrera con tus puntajes.</footer>
-</div>
+  <footer class="pie">Las sugerencias comparan tus respuestas con las 15 habilidades detectadas en 95 perfiles de egreso oficiales (ver "Habilidades por carrera"). Si ya usaste el simulador, se muestra también qué tan alcanzable es cada carrera con tus puntajes.</footer>
+</main>
 
 <script>
 const D = __DATA__;
@@ -78,13 +91,41 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 let resp = {}; try{ resp = JSON.parse(localStorage.getItem("cuestionario")||"{}") }catch(e){}
 
 document.querySelector("header .lede").innerHTML = document.querySelector("header .lede").innerHTML.replace("16 preguntas", PREG.length+" preguntas");
+// Etapas: agrupan preguntas consecutivas (mismo orden e índices que antes; las respuestas guardadas siguen sirviendo)
+const ETAPAS = [
+  {t:"Resolver y construir", d:[0,1,2,3,4]},
+  {t:"Organizar, emprender e investigar", d:[5,6,7,8]},
+  {t:"Personas y entorno", d:[9,10,11,12]},
+  {t:"Cómo piensas y qué te mueve", d:[13,14,15,16]},
+];
+let etapa = 0; try{ etapa = Math.min(ETAPAS.length-1, Math.max(0, +sessionStorage.getItem("cuestionario-etapa")||0)) }catch(e){}
 const ol = document.getElementById("qs");
-ol.innerHTML = PREG.map((q,i)=>`<li id="q${i}"><div class="qt">${esc(q.t)}</div><div class="scale" role="radiogroup" aria-label="Pregunta ${i+1}">${OPC.map((o,v)=>`<label><input type="radio" name="q${i}" value="${v}" ${resp[i]===v?"checked":""}><span>${o}</span></label>`).join("")}</div></li>`).join("");
+ol.innerHTML = PREG.map((q,i)=>`<li id="q${i}"><div class="qt" data-n="${i+1}" id="qt${i}">${esc(q.t)}</div><div class="scale" role="radiogroup" aria-labelledby="qt${i}">${OPC.map((o,v)=>`<label><input type="radio" name="q${i}" value="${v}" ${resp[i]===v?"checked":""}><span>${o}</span></label>`).join("")}</div></li>`).join("");
 ol.addEventListener("change", e=>{ const i=+e.target.name.slice(1); resp[i]=+e.target.value; try{localStorage.setItem("cuestionario",JSON.stringify(resp))}catch(x){} progreso(); });
 function progreso(){ const n=Object.keys(resp).length; document.getElementById("pbar").style.width=(n/PREG.length*100)+"%";
+  document.getElementById("pwrap").setAttribute("aria-valuenow", n);
   document.getElementById("pcount").textContent=`${n} de ${PREG.length} respondidas`;
-  PREG.forEach((_,i)=>document.getElementById("q"+i).classList.toggle("done", resp[i]!=null)); }
-progreso();
+  document.getElementById("ppct").textContent=`${Math.round(n/PREG.length*100)}%`;
+  PREG.forEach((_,i)=>document.getElementById("q"+i).classList.toggle("done", resp[i]!=null));
+  document.getElementById("stepper").innerHTML = ETAPAS.map((e,k)=>{const ok=e.d.every(i=>resp[i]!=null);
+    return `<li data-state="${k===etapa?"current":ok?"done":"todo"}" ${k===etapa?'aria-current="step"':""}>${k+1}. ${esc(e.t)}${ok?' <span class="vh">(completa)</span>':""}</li>`}).join("");
+  const faltan = ETAPAS[etapa].d.filter(i=>resp[i]==null).length;
+  document.getElementById("falta").textContent = faltan ? `Te ${faltan===1?"queda 1 pregunta":"quedan "+faltan+" preguntas"} en esta etapa. Puedes seguir igual y volver después.` : "";
+}
+function mostrarEtapa(foco){
+  ETAPAS.forEach((e,k)=>e.d.forEach(i=>document.getElementById("q"+i).hidden = k!==etapa));
+  document.getElementById("snum").textContent = `Etapa ${etapa+1} de ${ETAPAS.length}`;
+  document.getElementById("stitle").textContent = ETAPAS[etapa].t;
+  document.getElementById("prev").disabled = etapa===0;
+  document.getElementById("next").hidden = etapa===ETAPAS.length-1;
+  document.getElementById("ver").hidden = etapa!==ETAPAS.length-1;
+  try{ sessionStorage.setItem("cuestionario-etapa", etapa) }catch(e){}
+  progreso();
+  if (foco){ document.getElementById("stitle").focus({preventScroll:true}); document.querySelector(".quiz").scrollIntoView({block:"start"}); }
+}
+document.getElementById("prev").onclick = ()=>{ if(etapa>0){ etapa--; mostrarEtapa(true); } };
+document.getElementById("next").onclick = ()=>{ if(etapa<ETAPAS.length-1){ etapa++; mostrarEtapa(true); } };
+mostrarEtapa(false);
 
 function perfilUsuario(){
   const num=Object.fromEntries(HK.map(h=>[h,0])), den=Object.fromEntries(HK.map(h=>[h,0]));
@@ -114,22 +155,22 @@ function resultados(scroll=true){
   const tuyas = HK.filter(h=>u[h]!=null).sort((a,b)=>u[b]-u[a]);
   const pct = a => Math.round((a+1)/2*100);
   document.getElementById("res").innerHTML = `<div class="card fade">
-    <div><h2>Tus resultados</h2><p class="small" style="margin-top:4px">Áreas que más se acercan a tus respuestas: ${areas.map(a=>`<a href="index.html#area-${a.id}"><b>${esc(a.nombre)}</b></a>`).join(" y ")}.</p></div>
+    <div><h2>Tus resultados</h2><p class="small" style="margin-top:4px">Áreas que más se acercan a tus respuestas: ${areas.map(a=>`<a href="explorar.html#area=${a.id}"><b>${esc(a.nombre)}</b></a>`).join(" y ")}.</p></div>
     <div class="me"><h3>Lo que más te representa según tus respuestas</h3>${tuyas.slice(0,6).map(h=>`<div class="row"><span>${esc(D.habilidades[h])}</span><span class="t"><i style="width:${Math.round(u[h]*100)}%"></i></span><span class="mono">${Math.round(u[h]*100)}%</span></div>`).join("")}</div>
     <h3>Carreras cuyos perfiles más se parecen a tus respuestas</h3>
     ${top.map((r,i)=>{ const f=r.f; const comunes=f.distintivas.filter(h=>u[h]!=null&&u[h]>=0.5);
       const progs=D.programas.filter(p=>p.familias.includes(f.id)).sort((a,b)=>UNI[a.universidad_id].localeCompare(UNI[b.universidad_id]));
       return `<article class="match"><div class="top"><div><span class="small">Opción ${i+1}</span><h2>${esc(f.nombre)}</h2></div><span class="score" title="Afinidad entre tus respuestas y las habilidades que distinguen a esta carrera">${pct(r.a)}%</span></div>
         <p>${esc(f.que_hace)}</p>
-        ${comunes.length?`<p class="small">Coincide contigo en: ${comunes.map(h=>`<b>${esc(D.habilidades[h])}</b>`).join(", ")}.</p>`:""}
-        <div><h3 style="margin-bottom:6px">Dónde se estudia</h3><div class="chips">${progs.map(p=>{const c=sim&&sim[p.id]; return `<span class="chip">${UNI[p.universidad_id]} · ${esc(p.nombre)}${c?` <span class="pill ${CAT[c][1]}" style="margin-left:4px">${CAT[c][0]}</span>`:""}</span>`}).join("")}</div></div>
-        <p class="small"><a href="habilidades.html#fam-${f.id}">Ver habilidades de esta carrera</a> · <a href="index.html#area-${f.area}">Ver en Explorar</a></p></article>`}).join("")}
+        <p class="small"><b>Por qué aparece:</b> ${comunes.length?`tus respuestas puntúan alto en ${comunes.map(h=>`<b>${esc(D.habilidades[h])}</b>`).join(", ")}, habilidades que distinguen a esta carrera en sus perfiles de egreso.`:`su perfil de habilidades es el que más se parece a la combinación de tus respuestas, aunque ninguna destaca por sí sola.`}</p>
+        <div><h3 style="margin-bottom:6px">Dónde se estudia · abre la ficha de cada carrera</h3><div class="chips">${progs.map(p=>{const c=sim&&sim[p.id]; return `<a class="chip" href="explorar.html#c=${encodeURIComponent(p.id)}">${UNI[p.universidad_id]} · ${esc(p.nombre)}${c?` <span class="pill ${CAT[c][1]}" style="margin-left:4px">${CAT[c][0]}</span>`:""}</a>`}).join("")}</div></div>
+        <p class="small"><a href="habilidades.html#fam-${f.id}">Ver habilidades de esta carrera</a> · <a href="explorar.html#area=${f.area}">Ver en Explorar</a></p></article>`}).join("")}
     <details><summary style="cursor:pointer;font-weight:600">Ver el resto de las carreras ordenadas</summary><ol class="small" style="margin-top:8px">${ranking.slice(3).map(r=>`<li>${esc(r.f.nombre)} · ${pct(r.a)}%</li>`).join("")}</ol></details>
     <p class="note">${sim?"Las etiquetas de alcance vienen de tu última simulación.":`Para ver qué tan alcanzable es cada carrera con tus puntajes, usa el <a href="simulador.html">simulador de ingreso</a> y vuelve aquí.`} Estos resultados son un punto de partida para conversar: tus gustos cambian y casi todas las ingenierías comparten una base común.</p>
   </div>`;
-  if (scroll) document.getElementById("res").scrollIntoView({behavior:"smooth",block:"start"});
+  if (scroll) document.getElementById("res").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 }
 document.getElementById("ver").onclick = ()=>resultados(true);
-document.getElementById("reset").onclick = ()=>{ resp={}; try{localStorage.removeItem("cuestionario")}catch(e){} ol.querySelectorAll("input").forEach(i=>i.checked=false); progreso(); document.getElementById("res").innerHTML=""; window.scrollTo({top:0}); };
+document.getElementById("reset").onclick = ()=>{ resp={}; try{localStorage.removeItem("cuestionario")}catch(e){} ol.querySelectorAll("input").forEach(i=>i.checked=false); etapa=0; mostrarEtapa(false); document.getElementById("res").innerHTML=""; window.scrollTo({top:0}); };
 if (Object.keys(resp).length >= Math.ceil(PREG.length*0.75)) resultados(false);
 </script>

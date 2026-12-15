@@ -1,5 +1,168 @@
 {
- "version": "0.7.1",
+ "version": "0.8",
+ "ambitos": [
+  {
+   "id": "gestion",
+   "nombre": "Gestión, industria y negocios",
+   "descripcion": "Carreras que mejoran cómo funcionan las organizaciones: procesos, costos, finanzas, personas y estrategia.",
+   "familias": [
+    {
+     "id": "industrial",
+     "nombre": "Ingeniería Industrial",
+     "que_hace": "Mejora cómo funcionan las organizaciones: procesos, logística, costos y decisiones. Usa modelos matemáticos y datos para encontrar la mejor forma de hacer algo con los recursos disponibles."
+    },
+    {
+     "id": "comercial",
+     "nombre": "Ingeniería Comercial y Negocios",
+     "que_hace": "Forma para dirigir organizaciones y entender la economía: finanzas, marketing, personas, estrategia y emprendimiento."
+    },
+    {
+     "id": "aviacion",
+     "nombre": "Ingeniería en Aviación Comercial",
+     "que_hace": "Gestiona empresas y operaciones del transporte aéreo: aerolíneas, aeropuertos, seguridad y normativa aeronáutica."
+    }
+   ],
+   "n_programas": 13
+  },
+  {
+   "id": "computacion",
+   "nombre": "Computación, datos y telecomunicaciones",
+   "descripcion": "Software, sistemas, inteligencia artificial, redes y seguridad de la información.",
+   "familias": [
+    {
+     "id": "informatica",
+     "nombre": "Ingeniería Informática y Computación",
+     "que_hace": "Diseña y construye software y sistemas computacionales: aplicaciones, plataformas, bases de datos, seguridad informática. Combina lógica, matemáticas y trabajo con equipos y clientes."
+    },
+    {
+     "id": "datos_ia",
+     "nombre": "Ciencia de Datos e Inteligencia Artificial",
+     "que_hace": "Convierte grandes volúmenes de datos en decisiones y crea sistemas de inteligencia artificial: modelos que predicen, recomiendan o reconocen patrones."
+    },
+    {
+     "id": "telecom",
+     "nombre": "Telemática y Telecomunicaciones",
+     "que_hace": "Diseña y administra redes y sistemas de comunicación: internet, redes móviles, servicios en la nube y su seguridad."
+    }
+   ],
+   "n_programas": 13
+  },
+  {
+   "id": "exactas",
+   "nombre": "Ciencias exactas y modelamiento",
+   "descripcion": "Matemática y física aplicadas para modelar problemas complejos e investigar.",
+   "familias": [
+    {
+     "id": "matematica",
+     "nombre": "Ingeniería Matemática",
+     "que_hace": "Usa matemáticas avanzadas y computación para modelar problemas complejos: finanzas, logística, ciencia de datos, clima o investigación."
+    },
+    {
+     "id": "fisica",
+     "nombre": "Ingeniería Física",
+     "que_hace": "Aplica la física para desarrollar tecnología: instrumentación, óptica, materiales, energía o astronomía."
+    }
+   ],
+   "n_programas": 5
+  },
+  {
+   "id": "energia",
+   "nombre": "Energía, máquinas y automatización",
+   "descripcion": "Sistemas eléctricos y energéticos, máquinas, robótica, control y diseño de productos.",
+   "familias": [
+    {
+     "id": "electrica",
+     "nombre": "Ingeniería Eléctrica y Energía",
+     "que_hace": "Diseña y opera sistemas eléctricos y energéticos: generación (incluida la renovable), transmisión, electrónica, automatización y control."
+    },
+    {
+     "id": "mecanica",
+     "nombre": "Ingeniería Mecánica",
+     "que_hace": "Diseña, fabrica y mantiene máquinas, equipos y sistemas térmicos: desde motores y robots hasta plantas industriales y climatización."
+    },
+    {
+     "id": "automatizacion",
+     "nombre": "Mecatrónica, Automatización y Robótica",
+     "que_hace": "Integra mecánica, electrónica y programación para crear sistemas automáticos y robots."
+    },
+    {
+     "id": "diseno",
+     "nombre": "Ingeniería en Diseño de Productos",
+     "que_hace": "Diseña productos y servicios desde la idea hasta el prototipo, combinando creatividad, tecnología de fabricación y estrategia."
+    }
+   ],
+   "n_programas": 12
+  },
+  {
+   "id": "infraestructura",
+   "nombre": "Infraestructura, construcción y territorio",
+   "descripcion": "Edificios, puentes, caminos, obras hidráulicas, su construcción y la medición del territorio.",
+   "familias": [
+    {
+     "id": "obras",
+     "nombre": "Ingeniería Civil en Obras Civiles",
+     "que_hace": "Diseña, calcula y dirige la construcción de infraestructura: edificios, puentes, carreteras, obras hidráulicas y sistemas de transporte, cuidando su seguridad y su impacto."
+    },
+    {
+     "id": "construccion",
+     "nombre": "Construcción",
+     "que_hace": "Gestiona proyectos de construcción: planifica, presupuesta, coordina equipos y controla costos, plazos y calidad en obra."
+    },
+    {
+     "id": "geomensura",
+     "nombre": "Geomensura y Geomática",
+     "que_hace": "Mide y representa el territorio: topografía, mapas digitales, sistemas de información geográfica, drones y satélites."
+    }
+   ],
+   "n_programas": 9
+  },
+  {
+   "id": "minerales",
+   "nombre": "Minería, materiales y procesos químicos",
+   "descripcion": "Extracción y procesamiento de recursos, materiales y procesos industriales a gran escala.",
+   "familias": [
+    {
+     "id": "minas",
+     "nombre": "Ingeniería de Minas",
+     "que_hace": "Planifica y dirige la extracción de minerales: evalúa yacimientos, diseña la mina, optimiza las operaciones y cuida la seguridad y el entorno."
+    },
+    {
+     "id": "metalurgia",
+     "nombre": "Ingeniería en Metalurgia",
+     "que_hace": "Transforma minerales en metales y desarrolla materiales: procesos de refinación, fundición y control de calidad."
+    },
+    {
+     "id": "quimica",
+     "nombre": "Ingeniería Química",
+     "que_hace": "Diseña y optimiza procesos industriales que transforman materias primas en productos: energía, alimentos, minería, farmacéutica y tratamiento de residuos."
+    }
+   ],
+   "n_programas": 10
+  },
+  {
+   "id": "vida",
+   "nombre": "Vida, salud y medio ambiente",
+   "descripcion": "Biotecnología, tecnología para la salud y cuidado del medio ambiente.",
+   "familias": [
+    {
+     "id": "bio",
+     "nombre": "Biotecnología y Bioingeniería",
+     "que_hace": "Usa organismos vivos y procesos biológicos para crear productos y soluciones: alimentos, medicamentos, biocombustibles o descontaminación."
+    },
+    {
+     "id": "biomedica",
+     "nombre": "Ingeniería Biomédica",
+     "que_hace": "Aplica la ingeniería a la salud: dispositivos médicos, imágenes, biomecánica, sensores, datos clínicos y gestión de tecnología en hospitales."
+    },
+    {
+     "id": "ambiental",
+     "nombre": "Ingeniería Ambiental y Recursos Naturales",
+     "que_hace": "Evalúa y reduce el impacto ambiental de proyectos y empresas: agua, residuos, contaminación, cambio climático y ordenamiento del territorio."
+    }
+   ],
+   "n_programas": 7
+  }
+ ],
  "empleo": {
   "fuente": "SIES – Mi Futuro (Mineduc), Buscador de Empleabilidad e Ingresos 2025-2026",
   "url": "https://www.mifuturo.cl/mi-futuro-buscadores/",

@@ -170,7 +170,12 @@ def main():
             celdas[uid] = ({k: fila[k] for k in ("carrera", "empleabilidad_1", "empleabilidad_2", "ingreso_4_min_mm", "ingreso_4_max_mm",
                                                   "ingreso_4_texto", "continuidad_estudios", "duracion_real_sem", "retencion_1")} if fila else None)
         comparables.append({"nombre": nombre, "celdas": celdas})
-    out = {"version": "0.7.1",
+    plat = json.loads((ROOT / "data" / "plataforma.json").read_text(encoding="utf-8"))
+    fams = {f["id"]: f for f in plat["familias"]}
+    ambitos = [{"id": a["id"], "nombre": a["nombre"], "descripcion": a["descripcion"],
+                "familias": [{"id": fid, "nombre": fams[fid]["nombre"], "que_hace": fams[fid]["que_hace"]} for fid in a["familias"]],
+                "n_programas": sum(1 for p in plat["programas"] if a["id"] in p["areas"])} for a in plat["areas"]]
+    out = {"version": "0.8", "ambitos": ambitos,
            "empleo": {"fuente": empleo.mf().get("fuente"), "url": empleo.mf().get("url"), "notas": empleo.mf().get("notas", []),
                       "comparables": comparables} if mfc else None, "consultado": CONSULTADO, "filas": [{"id": a, "nombre": b} for a, b in FILAS],
            "universidades": salida,

@@ -1,35 +1,8 @@
 <title>Habilidades por Ingeniería</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Layout: columna de ~900px; arriba el mapa (familias × habilidades), abajo la ficha de la familia elegida */
-:root{
-  --bg:#f3f6f7; --surface:#ffffff; --ink:#15212b; --muted:#566673; --line:#d5dee3;
-  --accent:#0d5f86; --accent-soft:#dcebf2; --mark:#a15c00; --mark-soft:#fbead1;
-  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
-  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f171d; --surface:#16222a; --ink:#e4ecf0; --muted:#9aabb6; --line:#2a3a45;
-  --accent:#6cb8dd; --accent-soft:#18394a; --mark:#f0b35c; --mark-soft:#3d2c12; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0f171d; --surface:#16222a; --ink:#e4ecf0; --muted:#9aabb6; --line:#2a3a45;
-  --accent:#6cb8dd; --accent-soft:#18394a; --mark:#f0b35c; --mark-soft:#3d2c12; color-scheme:dark}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--f-body);
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
-.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
-h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
-h1{font-size:clamp(1.7rem,4vw,2.3rem)} h2{font-size:1.45rem}
-h3{font:600 .78rem var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-p{margin:0} a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.lede{color:var(--muted);max-width:70ch}
-.topnav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.92rem;border-bottom:1px solid var(--line);padding-bottom:10px}
-.topnav a{text-decoration:none;color:var(--muted);font-weight:600}
-.topnav a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+__BASE_CSS__
 
 /* mapa */
 .map{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
@@ -88,11 +61,14 @@ details p{margin-top:8px;max-width:75ch}
 footer{font-size:.82rem;color:var(--muted)}
 </style>
 
-<div class="wrap">
-  __NAV__
-  <header style="display:flex;flex-direction:column;gap:10px">
+__NAV__
+<main class="wrap" id="main" tabindex="-1">
+  __SUBNAV__
+  <header class="hero">
+    <span class="eyebrow">Orientarse · Habilidades</span>
     <h1>¿Qué habilidades desarrolla cada ingeniería?</h1>
     <p class="lede">Revisamos <b id="nperf"></b> perfiles de egreso oficiales de 5 universidades y marcamos en cada uno 15 habilidades. El mapa muestra en qué porcentaje de los perfiles de cada carrera aparece cada habilidad. Las celdas con borde son las que <b>más distinguen</b> a esa carrera frente al resto. Toca una carrera para ver su ficha.</p>
+    <p class="small">Es una lectura de los textos oficiales de cada universidad, no una evaluación psicométrica: muestra qué prometen formar las carreras, no qué habilidades tiene una persona. Para explorar tus propios intereses usa el <a href="cuestionario.html">cuestionario</a>.</p>
   </header>
 
   <section class="map" aria-label="Mapa de habilidades">
@@ -110,7 +86,7 @@ footer{font-size:.82rem;color:var(--muted)}
     <p id="metodo"></p>
   </details>
   <footer>Datos consultados el <span id="fecha"></span> en las páginas oficiales de cada carrera (enlazadas en cada ficha). Los textos de "qué hace" y "te puede gustar si" son de elaboración propia. Es una orientación, no un test: sirve para explorar y conversar, no para decidir por ti.</footer>
-</div>
+</main>
 
 <script>
 const D = __DATA__;

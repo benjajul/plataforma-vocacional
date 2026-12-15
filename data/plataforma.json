@@ -1,5 +1,5 @@
 {
- "version": "0.6",
+ "version": "0.8",
  "consultado": "2026-11-08",
  "bases": {
   "ponderaciones": "Oferta Definitiva DEMRE, Admisión 2027 (24-09-2026)",
@@ -1316,7 +1316,83 @@
     "ingreso_4_max_mm": 3.5,
     "ingreso_abierto": false
    },
-   "nota": "Ingreso único a Licenciatura en Ciencias de la Ingeniería con major; luego título de Ingeniero Civil UC en su especialidad. Exige M2 (pondera 15%)."
+   "nota": "Ingreso único a Licenciatura en Ciencias de la Ingeniería con major; luego título de Ingeniero Civil UC en su especialidad. Exige M2 (pondera 15%).",
+   "especialidades": [
+    "Ingeniería y Ciencias Ambientales",
+    "Computación y Sistemas de Información",
+    "Ingeniería en Construcción",
+    "Ingeniería Eléctrica",
+    "Ingeniería Estructural",
+    "Ingeniería Geotécnica",
+    "Ingeniería Hidráulica",
+    "Ingeniería Mecánica",
+    "Ingeniería en Minería",
+    "Ingeniería Química",
+    "Investigación Operativa",
+    "Ingeniería de Sistemas de Transporte",
+    "Ingeniería de Software",
+    "Geociencias (interdisciplinario)",
+    "Ingeniería Biológica (interdisciplinario)",
+    "Ingeniería Biomédica (interdisciplinario)",
+    "Ingeniería Matemática (interdisciplinario)",
+    "Ingeniería y Arquitectura (interdisciplinario)",
+    "Ingeniería, Diseño e Innovación (interdisciplinario)",
+    "Ingeniería Robótica (interdisciplinario)",
+    "Ingeniería Física (interdisciplinario)",
+    "Ingeniería Civil (interdisciplinario)"
+   ],
+   "fuentes_programa": [
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    },
+    {
+     "nombre": "Ingeniería UC — Majors y minors",
+     "url": "https://www.ing.uc.cl/en/programas-de-estudio/pregrado/plan-estudios/cuales-los-majors-los-minors-ingenieria-uc/"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniero Civil de Industrias UC",
+     "url": "https://www.ing.uc.cl/programas-de-estudio/pregrado/plan-estudios/titulos-profesionales-ingenieria/",
+     "tipo": "perfil_egreso"
+    },
+    {
+     "nombre": "Ingeniero Civil de Computación UC",
+     "url": "https://www.ing.uc.cl/programas-de-estudio/pregrado/plan-estudios/titulos-profesionales-ingenieria/",
+     "tipo": "perfil_egreso"
+    },
+    {
+     "nombre": "Ingeniero Civil UC",
+     "url": "https://www.ing.uc.cl/programas-de-estudio/pregrado/plan-estudios/titulos-profesionales-ingenieria/",
+     "tipo": "perfil_egreso"
+    },
+    {
+     "nombre": "Ingeniero Civil Electricista UC",
+     "url": "https://www.ing.uc.cl/programas-de-estudio/pregrado/plan-estudios/titulos-profesionales-ingenieria/",
+     "tipo": "perfil_egreso"
+    },
+    {
+     "nombre": "Ingeniero Civil Mecánico UC",
+     "url": "https://www.ing.uc.cl/programas-de-estudio/pregrado/plan-estudios/titulos-profesionales-ingenieria/",
+     "tipo": "perfil_egreso"
+    },
+    {
+     "nombre": "Ingeniero Civil de Biotecnología UC",
+     "url": "https://www.ing.uc.cl/programas-de-estudio/pregrado/plan-estudios/titulos-profesionales-ingenieria/",
+     "tipo": "perfil_egreso"
+    },
+    {
+     "nombre": "Ingeniero Civil Matemático Computacional UC",
+     "url": "https://www.ing.uc.cl/programas-de-estudio/pregrado/plan-estudios/titulos-profesionales-ingenieria/",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": {
+    "duracion_total": "4 años de licenciatura + articulación al título (duración variable según combinación)",
+    "grado_intermedio": "Licenciatura en Ciencias de la Ingeniería",
+    "duracion_plan_comun_semestres": null
+   }
   },
   {
    "id": "uc-lic-ciencia-datos",
@@ -1365,7 +1441,22 @@
     "nota": null
    },
    "empleo": null,
-   "nota": "Licenciatura (no título de ingeniero civil). Exige M2. Confirmar si es programa conjunto Ingeniería–Matemáticas."
+   "nota": "Licenciatura (no título de ingeniero civil). Exige M2. Confirmar si es programa conjunto Ingeniería–Matemáticas.",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Licenciatura en Ingeniería en Ciencia de Datos",
+     "url": "https://admision.uc.cl/carreras/licenciatura-en-ingenieria-en-ciencia-de-datos/",
+     "tipo": "descripcion_formacion"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "uc-lic-ciencia-computacion",
@@ -1414,7 +1505,22 @@
     "nota": null
    },
    "empleo": null,
-   "nota": "Licenciatura (no título de ingeniero civil). Exige M2."
+   "nota": "Licenciatura (no título de ingeniero civil). Exige M2.",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Licenciatura en Ingeniería en Ciencia de la Computación",
+     "url": "https://admision.uc.cl/carreras/licenciatura-en-ingenieria-en-ciencia-de-la-computacion/",
+     "tipo": "descripcion_formacion"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "uc-construccion-civil",
@@ -1473,7 +1579,22 @@
     "duracion_real_sem": 11.9552,
     "continuidad_estudios": 0.0706
    },
-   "nota": "No lleva 'ingeniería' en el nombre pero se dicta en la Facultad de Ingeniería. No exige M2."
+   "nota": "No lleva 'ingeniería' en el nombre pero se dicta en la Facultad de Ingeniería. No exige M2.",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Construcción Civil",
+     "url": "https://admision.uc.cl/carreras/construccion-civil/",
+     "tipo": "descripcion_formacion"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "uc-ing-recursos-naturales",
@@ -1522,7 +1643,22 @@
     "nota": null
    },
    "empleo": null,
-   "nota": "Confirmar facultad responsable antes de incluir."
+   "nota": "Confirmar facultad responsable antes de incluir.",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería en Recursos Naturales",
+     "url": "https://admision.uc.cl/carreras/ingenieria-en-recursos-naturales/",
+     "tipo": "descripcion_formacion"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "uc-ingenieria-comercial",
@@ -1581,7 +1717,22 @@
     "duracion_real_sem": 12.3422,
     "continuidad_estudios": 0.0129
    },
-   "nota": "No exige M2."
+   "nota": "No exige M2.",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Comercial",
+     "url": "https://admision.uc.cl/carreras/ingenieria-comercial/",
+     "tipo": "descripcion_formacion"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "uchile-plan-comun",
@@ -1653,7 +1804,88 @@
     "ingreso_4_max_mm": 3.5,
     "ingreso_abierto": true
    },
-   "nota": "Especialidad se elige tras dos años. Ingeniería Civil dura 11 semestres. Ponderaciones: NEM 10, Ranking 25, CL 10, M1 20, M2 20, Ciencias 15."
+   "nota": "Especialidad se elige tras dos años. Ingeniería Civil dura 11 semestres. Ponderaciones: NEM 10, Ranking 25, CL 10, M1 20, M2 20, Ciencias 15.",
+   "especialidades": [
+    "Ingeniería Civil (menciones Estructuras, Construcción y Geotecnia; Hidráulica, Sanitaria y Ambiental; Transporte)",
+    "Ingeniería Civil de Minas",
+    "Ingeniería Civil en Biotecnología",
+    "Ingeniería Civil en Computación",
+    "Ingeniería Civil Eléctrica",
+    "Ingeniería Civil Industrial",
+    "Ingeniería Civil Matemática",
+    "Ingeniería Civil Mecánica",
+    "Ingeniería Civil Química",
+    "Geología (no ingeniería)",
+    "Lic. en Ciencias mención Astronomía (no ingeniería)",
+    "Lic. en Ciencias mención Física (no ingeniería)",
+    "Geofísica (no ingeniería)"
+   ],
+   "fuentes_programa": [
+    {
+     "nombre": "U. de Chile — Oferta de carreras Admisión regular",
+     "url": "https://uchile.cl/admision-y-matriculas/admision-regular-pregrado/oferta-de-carreras"
+    },
+    {
+     "nombre": "U. de Chile — Ingeniería Civil (plan común FCFM)",
+     "url": "https://uchile.cl/carreras/4969/ingenieria-civil"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil Industrial",
+     "url": "https://uchile.cl/carreras/4973/ingenieria-civil-industrial",
+     "tipo": "perfil_egreso"
+    },
+    {
+     "nombre": "Ingeniería Civil en Computación",
+     "url": "https://uchile.cl/carreras/4971/ingenieria-civil-en-computacion",
+     "tipo": "perfil_egreso"
+    },
+    {
+     "nombre": "Ingeniería Civil",
+     "url": "https://uchile.cl/carreras/4969/ingenieria-civil",
+     "tipo": "perfil_egreso"
+    },
+    {
+     "nombre": "Ingeniería Civil de Minas",
+     "url": "https://uchile.cl/carreras/4977/ingenieria-civil-de-minas",
+     "tipo": "perfil_egreso"
+    },
+    {
+     "nombre": "Ingeniería Civil Eléctrica",
+     "url": "https://uchile.cl/carreras/4972/ingenieria-civil-electrica",
+     "tipo": "perfil_egreso"
+    },
+    {
+     "nombre": "Ingeniería Civil Mecánica",
+     "url": "https://uchile.cl/carreras/4976/ingenieria-civil-mecanica",
+     "tipo": "perfil_egreso"
+    },
+    {
+     "nombre": "Ingeniería Civil Química",
+     "url": "https://uchile.cl/carreras/4978/ingenieria-civil-quimica",
+     "tipo": "perfil_egreso"
+    },
+    {
+     "nombre": "Ingeniería Civil en Biotecnología",
+     "url": "https://uchile.cl/carreras/4970/ingenieria-civil-en-biotecnologia",
+     "tipo": "perfil_egreso"
+    },
+    {
+     "nombre": "Ingeniería Civil Matemática",
+     "url": "https://uchile.cl/carreras/4974/ingenieria-civil-matematica",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": {
+    "duracion_total": "11 semestres en las ingenierías civiles y Geología; 10 en Geofísica; 8 en las licenciaturas de Astronomía y Física (todas incluyen el plan común)",
+    "grado_intermedio": "Licenciatura en Ciencias de la Ingeniería (o en Ciencias), con la mención de la especialidad",
+    "duracion_plan_comun_semestres": 4
+   }
   },
   {
    "id": "uchile-ingenieria-comercial",
@@ -1709,7 +1941,26 @@
     "duracion_real_sem": 12.002,
     "continuidad_estudios": 0.0766
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "U. de Chile — Oferta de carreras Admisión regular",
+     "url": "https://uchile.cl/admision-y-matriculas/admision-regular-pregrado/oferta-de-carreras"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Comercial",
+     "url": "https://uchile.cl/carreras/4966/ingenieria-comercial",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usm-plan-comun",
@@ -1779,7 +2030,28 @@
     "ingreso_4_max_mm": 3,
     "ingreso_abierto": false
    },
-   "nota": "Ver data/planes_comunes.json: selección competitiva por ranking de primer año."
+   "nota": "Ver data/planes_comunes.json: selección competitiva por ranking de primer año.",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — USM (nómina preliminar DEMRE 2027, verificada 15-10-2026)",
+     "url": "https://universidadeschile.cl/universidad/universidad-tecnica-federico-santa-maria"
+    },
+    {
+     "nombre": "USM — Admisión Centralizada PAES (códigos y vacantes)",
+     "url": "https://usm.cl/admision/admision-centralizada-paes-3/"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [],
+   "plan_comun_detalle": {
+    "duracion_total": "Plan común: 2 años (Bachiller). Las carreras de destino duran 10 semestres en total.",
+    "grado_intermedio": "Bachiller/Bachillera en Ciencias de la Ingeniería",
+    "duracion_plan_comun_semestres": 4
+   }
   },
   {
    "id": "usm-civil",
@@ -1835,7 +2107,30 @@
     "duracion_real_sem": 17.5354,
     "continuidad_estudios": 0.0237
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — USM (nómina preliminar DEMRE 2027, verificada 15-10-2026)",
+     "url": "https://universidadeschile.cl/universidad/universidad-tecnica-federico-santa-maria"
+    },
+    {
+     "nombre": "USM — Admisión Centralizada PAES (códigos y vacantes)",
+     "url": "https://usm.cl/admision/admision-centralizada-paes-3/"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil",
+     "url": "https://usm.cl/admision/carreras/ingenieria-civil/",
+     "tipo": "descripcion_formacion"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usm-civil-minas",
@@ -1891,7 +2186,30 @@
     "duracion_real_sem": 15.1791,
     "continuidad_estudios": 0.0312
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — USM (nómina preliminar DEMRE 2027, verificada 15-10-2026)",
+     "url": "https://universidadeschile.cl/universidad/universidad-tecnica-federico-santa-maria"
+    },
+    {
+     "nombre": "USM — Admisión Centralizada PAES (códigos y vacantes)",
+     "url": "https://usm.cl/admision/admision-centralizada-paes-3/"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil de Minas",
+     "url": "https://usm.cl/admision/carreras/ingenieria-civil-de-minas/",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usm-civil-electrica",
@@ -1947,7 +2265,30 @@
     "duracion_real_sem": 18.4909,
     "continuidad_estudios": 0.0652
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — USM (nómina preliminar DEMRE 2027, verificada 15-10-2026)",
+     "url": "https://universidadeschile.cl/universidad/universidad-tecnica-federico-santa-maria"
+    },
+    {
+     "nombre": "USM — Admisión Centralizada PAES (códigos y vacantes)",
+     "url": "https://usm.cl/admision/admision-centralizada-paes-3/"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil Eléctrica",
+     "url": "https://usm.cl/admision/carreras/ingenieria-civil-electrica/",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usm-civil-fisica",
@@ -1993,7 +2334,30 @@
     "nota": null
    },
    "empleo": null,
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — USM (nómina preliminar DEMRE 2027, verificada 15-10-2026)",
+     "url": "https://universidadeschile.cl/universidad/universidad-tecnica-federico-santa-maria"
+    },
+    {
+     "nombre": "USM — Admisión Centralizada PAES (códigos y vacantes)",
+     "url": "https://usm.cl/admision/admision-centralizada-paes-3/"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil Física",
+     "url": "https://usm.cl/admision/carreras/ingenieria-civil-fisica/",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usm-civil-informatica",
@@ -2049,7 +2413,30 @@
     "duracion_real_sem": 15.035,
     "continuidad_estudios": 0.0539
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — USM (nómina preliminar DEMRE 2027, verificada 15-10-2026)",
+     "url": "https://universidadeschile.cl/universidad/universidad-tecnica-federico-santa-maria"
+    },
+    {
+     "nombre": "USM — Admisión Centralizada PAES (códigos y vacantes)",
+     "url": "https://usm.cl/admision/admision-centralizada-paes-3/"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil Informática",
+     "url": "https://usm.cl/admision/carreras/ingenieria-civil-informatica/",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usm-civil-matematica",
@@ -2105,7 +2492,30 @@
     "duracion_real_sem": 15.2424,
     "continuidad_estudios": 0.1
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — USM (nómina preliminar DEMRE 2027, verificada 15-10-2026)",
+     "url": "https://universidadeschile.cl/universidad/universidad-tecnica-federico-santa-maria"
+    },
+    {
+     "nombre": "USM — Admisión Centralizada PAES (códigos y vacantes)",
+     "url": "https://usm.cl/admision/admision-centralizada-paes-3/"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil Matemática",
+     "url": "https://usm.cl/admision/carreras/ingenieria-civil-matematica/",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usm-civil-mecanica",
@@ -2161,7 +2571,30 @@
     "duracion_real_sem": 16.877,
     "continuidad_estudios": 0.0306
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — USM (nómina preliminar DEMRE 2027, verificada 15-10-2026)",
+     "url": "https://universidadeschile.cl/universidad/universidad-tecnica-federico-santa-maria"
+    },
+    {
+     "nombre": "USM — Admisión Centralizada PAES (códigos y vacantes)",
+     "url": "https://usm.cl/admision/admision-centralizada-paes-3/"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil Mecánica",
+     "url": "https://usm.cl/admision/carreras/ingenieria-civil-mecanica/",
+     "tipo": "descripcion_formacion"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usm-civil-quimica",
@@ -2217,7 +2650,30 @@
     "duracion_real_sem": 16.7636,
     "continuidad_estudios": 0.0642
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — USM (nómina preliminar DEMRE 2027, verificada 15-10-2026)",
+     "url": "https://universidadeschile.cl/universidad/universidad-tecnica-federico-santa-maria"
+    },
+    {
+     "nombre": "USM — Admisión Centralizada PAES (códigos y vacantes)",
+     "url": "https://usm.cl/admision/admision-centralizada-paes-3/"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil Química",
+     "url": "https://usm.cl/admision/carreras/ingenieria-civil-quimica/",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usm-civil-telematica",
@@ -2273,7 +2729,30 @@
     "duracion_real_sem": 16.2353,
     "continuidad_estudios": 0.0492
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — USM (nómina preliminar DEMRE 2027, verificada 15-10-2026)",
+     "url": "https://universidadeschile.cl/universidad/universidad-tecnica-federico-santa-maria"
+    },
+    {
+     "nombre": "USM — Admisión Centralizada PAES (códigos y vacantes)",
+     "url": "https://usm.cl/admision/admision-centralizada-paes-3/"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil Telemática",
+     "url": "https://usm.cl/admision/carreras/ingenieria-civil-telematica/",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usm-diseno-productos",
@@ -2319,7 +2798,30 @@
     "nota": null
    },
    "empleo": null,
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — USM (nómina preliminar DEMRE 2027, verificada 15-10-2026)",
+     "url": "https://universidadeschile.cl/universidad/universidad-tecnica-federico-santa-maria"
+    },
+    {
+     "nombre": "USM — Admisión Centralizada PAES (códigos y vacantes)",
+     "url": "https://usm.cl/admision/admision-centralizada-paes-3/"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería en Diseño de Productos",
+     "url": "https://usm.cl/admision/carreras/ingenieria-en-diseno-de-productos/",
+     "tipo": "descripcion_formacion"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usm-civil-industrial",
@@ -2375,7 +2877,30 @@
     "duracion_real_sem": 14.7117,
     "continuidad_estudios": 0.0165
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — USM (nómina preliminar DEMRE 2027, verificada 15-10-2026)",
+     "url": "https://universidadeschile.cl/universidad/universidad-tecnica-federico-santa-maria"
+    },
+    {
+     "nombre": "USM — Admisión Centralizada PAES (códigos y vacantes)",
+     "url": "https://usm.cl/admision/admision-centralizada-paes-3/"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil Industrial",
+     "url": "https://usm.cl/admision/carreras/ingenieria-civil-industrial/",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usm-aviacion-comercial",
@@ -2421,7 +2946,30 @@
     "nota": null
    },
    "empleo": null,
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — USM (nómina preliminar DEMRE 2027, verificada 15-10-2026)",
+     "url": "https://universidadeschile.cl/universidad/universidad-tecnica-federico-santa-maria"
+    },
+    {
+     "nombre": "USM — Admisión Centralizada PAES (códigos y vacantes)",
+     "url": "https://usm.cl/admision/admision-centralizada-paes-3/"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería en Aviación Comercial",
+     "url": "https://usm.cl/admision/carreras/ingenieria-en-aviacion-comercial/",
+     "tipo": "descripcion_formacion"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usm-ingenieria-comercial",
@@ -2477,7 +3025,30 @@
     "duracion_real_sem": 12.7535,
     "continuidad_estudios": 0.0217
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — USM (nómina preliminar DEMRE 2027, verificada 15-10-2026)",
+     "url": "https://universidadeschile.cl/universidad/universidad-tecnica-federico-santa-maria"
+    },
+    {
+     "nombre": "USM — Admisión Centralizada PAES (códigos y vacantes)",
+     "url": "https://usm.cl/admision/admision-centralizada-paes-3/"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Comercial",
+     "url": "https://usm.cl/admision/carreras/ingenieria-comercial/",
+     "tipo": "descripcion_formacion"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-civil-biomedica",
@@ -2523,7 +3094,30 @@
     "nota": null
    },
    "empleo": null,
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil Biomédica",
+     "url": "https://admision.usach.cl/carreras/ingenieria-civil-biomedica",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-civil-en-ambiente",
@@ -2569,7 +3163,30 @@
     "nota": null
    },
    "empleo": null,
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil en Ambiente",
+     "url": "https://admision.usach.cl/carreras/ingenieria-civil-en-ambiente",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-civil-en-biotecnologia",
@@ -2615,7 +3232,30 @@
     "nota": null
    },
    "empleo": null,
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil en Biotecnología",
+     "url": "https://admision.usach.cl/carreras/ingenieria-civil-en-biotecnologia",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-civil-en-electricidad",
@@ -2671,7 +3311,30 @@
     "duracion_real_sem": 16.5319,
     "continuidad_estudios": 0.0341
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil en Electricidad",
+     "url": "https://admision.usach.cl/carreras/ingenieria-civil-en-electricidad",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-civil-en-geomensura-y-geomatica",
@@ -2717,7 +3380,30 @@
     "nota": null
    },
    "empleo": null,
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil en Geomensura y Geomática",
+     "url": "https://admision.usach.cl/carreras/ingenieria-civil-en-geomensura-y-geomatica",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-civil-en-mecanica",
@@ -2773,7 +3459,30 @@
     "duracion_real_sem": 15.3019,
     "continuidad_estudios": 0.036
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil en Mecánica",
+     "url": "https://admision.usach.cl/carreras/ingenieria-civil-en-mecanica",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-civil-en-metalurgia",
@@ -2829,7 +3538,30 @@
     "duracion_real_sem": null,
     "continuidad_estudios": 0.01
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil en Metalurgia",
+     "url": "https://admision.usach.cl/carreras/ingenieria-civil-en-metalurgia",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-civil-en-minas",
@@ -2885,7 +3617,30 @@
     "duracion_real_sem": 16.619,
     "continuidad_estudios": 0.0298
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil en Minas",
+     "url": "https://admision.usach.cl/carreras/ingenieria-civil-en-minas",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-civil-en-obras-civiles",
@@ -2941,7 +3696,30 @@
     "duracion_real_sem": 15.5,
     "continuidad_estudios": 0.025
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil en Obras Civiles",
+     "url": "https://admision.usach.cl/carreras/ingenieria-civil-en-obras-civiles",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-civil-en-quimica",
@@ -2997,7 +3775,30 @@
     "duracion_real_sem": 14.8947,
     "continuidad_estudios": 0.0074
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil en Química",
+     "url": "https://admision.usach.cl/carreras/ingenieria-civil-en-quimica",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-civil-en-telematica",
@@ -3043,7 +3844,30 @@
     "nota": null
    },
    "empleo": null,
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil en Telemática",
+     "url": "https://admision.usach.cl/carreras/ingenieria-civil-en-telematica",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-civil-en-territorio-y-medio-ambiente",
@@ -3089,7 +3913,30 @@
     "nota": null
    },
    "empleo": null,
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil en Territorio y Medio Ambiente",
+     "url": "https://admision.usach.cl/carreras/ingenieria-civil-en-territorio-y-medio-ambiente",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-civil-industrial",
@@ -3145,7 +3992,30 @@
     "duracion_real_sem": 15.6812,
     "continuidad_estudios": 0.0199
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil Industrial",
+     "url": "https://admision.usach.cl/carreras/ingenieria-civil-industrial",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-civil-mecatronica",
@@ -3191,7 +4061,30 @@
     "nota": null
    },
    "empleo": null,
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil Mecatrónica",
+     "url": "https://admision.usach.cl/carreras/ingenieria-civil-mecatronica",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-civil-informatica-plan-comun",
@@ -3241,7 +4134,34 @@
     "nota": "El plan común es nuevo en 2027; la ficha muestra cifras 2026 que corresponden a la carrera de Informática anterior."
    },
    "empleo": null,
-   "nota": "Carrera nueva Admisión 2027 (90 vacantes según prensa). Especialidades por confirmar en Fase 3."
+   "nota": "Carrera nueva Admisión 2027 (90 vacantes según prensa). Especialidades por confirmar en Fase 3.",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "Meganoticias — Nuevas carreras Admisión 2027 (25-09-2026)",
+     "url": "https://www.meganoticias.cl/nacional/532470-admision-2027-nuevas-carreras-chile-universidades-vacantes-25-09-2026.html"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil en Informática – Plan Común",
+     "url": "https://admision.usach.cl/carreras/ingenieria-civil-en-informatica-plan-comun",
+     "tipo": "resumen_leido"
+    }
+   ],
+   "plan_comun_detalle": {
+    "duracion_total": "no informado",
+    "grado_intermedio": null,
+    "duracion_plan_comun_semestres": null
+   }
   },
   {
    "id": "usach-ejecucion-en-climatizacion",
@@ -3287,7 +4207,30 @@
     "nota": null
    },
    "empleo": null,
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería de Ejecución en Climatización",
+     "url": "https://admision.usach.cl/carreras/ingenieria-de-ejecucion-en-climatizacion",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-ejecucion-en-computacion-e-informatica",
@@ -3343,7 +4286,30 @@
     "duracion_real_sem": null,
     "continuidad_estudios": 0.0534
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería de Ejecución en Computación e Informática",
+     "url": "https://admision.usach.cl/carreras/ingenieria-de-ejecucion-en-computacion-e-informatica",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-ejecucion-en-electricidad",
@@ -3399,7 +4365,30 @@
     "duracion_real_sem": 12.7833,
     "continuidad_estudios": 0.0716
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería de Ejecución en Electricidad",
+     "url": "https://admision.usach.cl/carreras/ingenieria-de-ejecucion-en-electricidad",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-ejecucion-en-mecanica",
@@ -3455,7 +4444,30 @@
     "duracion_real_sem": 12.9655,
     "continuidad_estudios": 0.1498
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería de Ejecución en Mecánica",
+     "url": "https://admision.usach.cl/carreras/ingenieria-de-ejecucion-en-mecanica",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-ejecucion-en-metalurgia",
@@ -3511,7 +4523,30 @@
     "duracion_real_sem": null,
     "continuidad_estudios": 0.1294
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería de Ejecución en Metalurgia",
+     "url": "https://admision.usach.cl/carreras/ingenieria-de-ejecucion-en-metalurgia",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-ejecucion-en-minas",
@@ -3567,7 +4602,30 @@
     "duracion_real_sem": 14.2432,
     "continuidad_estudios": 0.1471
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería de Ejecución en Minas",
+     "url": "https://admision.usach.cl/carreras/ingenieria-de-ejecucion-en-minas",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-ejecucion-en-quimica",
@@ -3623,7 +4681,30 @@
     "duracion_real_sem": 13.7586,
     "continuidad_estudios": 0.122
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería de Ejecución en Química",
+     "url": "https://admision.usach.cl/carreras/ingenieria-de-ejecucion-en-quimica",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-ejecucion-industrial",
@@ -3679,7 +4760,30 @@
     "duracion_real_sem": 11.5341,
     "continuidad_estudios": 0.1232
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "USACH Admisión — Facultad de Ingeniería",
+     "url": "https://admision.usach.cl/FING-USACH"
+    },
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería de Ejecución Industrial",
+     "url": "https://admision.usach.cl/carreras/ingenieria-de-ejecucion-industrial",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "usach-ingenieria-comercial",
@@ -3735,7 +4839,26 @@
     "duracion_real_sem": 11.594,
     "continuidad_estudios": 0.0494
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — USACH (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-de-santiago-de-chile"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Comercial",
+     "url": "https://admision.usach.cl/carreras/ingenieria-comercial",
+     "tipo": "perfil_egreso"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "udp-plan-comun",
@@ -3800,7 +4923,33 @@
     "ingreso_4_max_mm": 3,
     "ingreso_abierto": false
    },
-   "nota": "Primer año común; especialidad sin límite de cupos. Título profesional + magíster de continuidad."
+   "nota": "Primer año común; especialidad sin límite de cupos. Título profesional + magíster de continuidad.",
+   "especialidades": [
+    "Ingeniería Civil Industrial",
+    "Ingeniería Civil en Obras Civiles",
+    "Ingeniería Civil en Informática y Telecomunicaciones",
+    "Ingeniería Civil en Ciencia de Datos e Inteligencia Artificial"
+   ],
+   "fuentes_programa": [
+    {
+     "nombre": "UDP — Malla Ingeniería Civil Plan Común 2026",
+     "url": "https://ingenieriayciencias.udp.cl/cms/wp-content/uploads/2025/12/INGENIERIA-CIVIL-PLAN-COMUN_2026.pdf"
+    },
+    {
+     "nombre": "universidadeschile.cl — UDP (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-diego-portales"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [],
+   "plan_comun_detalle": {
+    "duracion_total": "no informado en la fuente",
+    "grado_intermedio": null,
+    "duracion_plan_comun_semestres": 2
+   }
   },
   {
    "id": "udp-civil-industrial",
@@ -3856,7 +5005,26 @@
     "duracion_real_sem": 13.5,
     "continuidad_estudios": 0.0147
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — UDP (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-diego-portales"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil Industrial",
+     "url": "https://admision.udp.cl/carrera/ingenieria-civil-industrial/",
+     "tipo": "resumen_leido"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "udp-civil-obras-civiles",
@@ -3900,7 +5068,26 @@
     "duracion_real_sem": 14.3662,
     "continuidad_estudios": 0.0151
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — UDP (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-diego-portales"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil en Obras Civiles",
+     "url": "https://admision.udp.cl/carrera/ingenieria-civil-en-obras-civiles/",
+     "tipo": "resumen_leido"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "udp-civil-informatica-telecom",
@@ -3944,7 +5131,26 @@
     "duracion_real_sem": 13.6111,
     "continuidad_estudios": 0
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — UDP (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-diego-portales"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil en Informática y Telecomunicaciones",
+     "url": "https://admision.udp.cl/carrera/ingenieria-civil-en-informatica-y-telecomunicaciones/",
+     "tipo": "resumen_leido"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "udp-civil-ciencia-datos-ia",
@@ -3978,7 +5184,26 @@
    "plan_comun": null,
    "corte_2026": null,
    "empleo": null,
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — UDP (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-diego-portales"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Civil en Ciencia de Datos e Inteligencia Artificial",
+     "url": "https://admision.udp.cl/carrera/ingenieria-civil-en-ciencia-de-datos-e-inteligencia-artificial/",
+     "tipo": "resumen_leido"
+    }
+   ],
+   "plan_comun_detalle": null
   },
   {
    "id": "udp-ingenieria-comercial",
@@ -4022,7 +5247,26 @@
     "duracion_real_sem": 12.5818,
     "continuidad_estudios": 0.053
    },
-   "nota": ""
+   "nota": "",
+   "especialidades": [],
+   "fuentes_programa": [
+    {
+     "nombre": "universidadeschile.cl — UDP (nómina preliminar DEMRE 2027)",
+     "url": "https://universidadeschile.cl/universidad/universidad-diego-portales"
+    },
+    {
+     "nombre": "DEMRE — Oferta definitiva de carreras, vacantes y ponderaciones, Admisión 2027",
+     "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf"
+    }
+   ],
+   "perfiles": [
+    {
+     "nombre": "Ingeniería Comercial",
+     "url": "https://admision.udp.cl/cms/wp-content/uploads/2025/09/INGENIERIA-COMERCIAL-2026.pdf",
+     "tipo": "descripcion_formacion"
+    }
+   ],
+   "plan_comun_detalle": null
   }
  ],
  "fuentes": {

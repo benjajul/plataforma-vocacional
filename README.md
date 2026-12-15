@@ -1,8 +1,8 @@
 # Plataforma de orientación vocacional — Ingeniería y Negocios
 
-Herramienta interactiva para explorar carreras de Ingeniería (y la carrera de Ingeniería Comercial) en 8 universidades chilenas, pensada para un estudiante de 4.º medio que tiene claros sus gustos pero no todavía su área laboral.
+Herramienta interactiva para explorar carreras de Ingeniería (y la carrera de Ingeniería Comercial) en 5 universidades de Santiago (U. de Chile, UC, USM, USACH y UDP), pensada para un estudiante de 4.º medio.
 
-Versión 0.5 — 08-11-2026 — Inventario con datos DEMRE 2027, planes comunes y análisis de habilidades por carrera.
+Versión 0.8 — 14-12-2026 — Rediseño según el *Informe de rediseño digital* (dic. 2026): sistema de diseño, nueva navegación, portada, explorador con ficha de carrera, comparador y favoritos. Los datos y los cálculos no cambiaron.
 
 ## Alcance inicial
 | id | Universidad |
@@ -81,6 +81,16 @@ Prototipo: `web/rutas.html` (generado con `python3 scripts/build_web.py`).
 - `scripts/parse_mifuturo.py <xlsx>` → `data/mifuturo_2025_2026.json` (solo las 5 universidades en foco; el xlsx no se guarda en el repo). Correrlo de nuevo cuando salga una edición nueva.
 - `scripts/empleo.py`: cruce explícito programa → carrera de Mi Futuro (y cada salida de plan común). Sin fila = sin dato; no se aproxima.
 - Se muestra en Explorar (columna nueva; en planes comunes, rango entre especialidades), Rutas (cada salida), Simulador (bajo cada carrera) y "Más allá del título" (tabla de carreras equivalentes con empleo, ingreso, % que sigue estudiando y duración real).
+
+## Rediseño (v0.8, 14-12-2026)
+Aplicación del *Informe de rediseño digital* (identidad "Editorial Académica + Tecnología"). Criterio: renovar la experiencia sin alterar la lógica ni los datos.
+
+- **Sistema de diseño** (`web/base.css`): tokens de color (azul institucional #142D4E, azul exploración #356AE6, gris niebla #F5F6F8, verde #20A486, ámbar #E8A34A), tipografía Manrope (títulos) + Inter (texto y cifras tabulares), espacios, radios, sombras, modo oscuro, foco visible, áreas táctiles ≥ 44 px y `prefers-reduced-motion`. Componentes: header, hero, stat card, career card, filter panel, comparison table, stepper/progress y status badge (Fuente oficial · Vigente 2027 · Histórico 2026 · Fuente secundaria · Sin información publicada · Estimación). Contraste WCAG AA verificado; los enlaces usan #2A5BD7 porque #356AE6 queda en 4,46:1 sobre el gris niebla.
+- **Arquitectura** (`scripts/build_web.py`): Inicio (`index.html`, portada nueva) · Explorar (`explorar.html`) · Orientarse (cuestionario, habilidades) · Postular (rutas, simulador) · Proyectarse (más allá del título). Encabezado común con sección activa, acceso fijo al simulador, menú compacto bajo 1024 px y subnavegación por sección. Los enlaces antiguos `index.html#area-…` / `#uni-…` redirigen al explorador.
+- **Explorador** (`web/explorar.template.html`): búsqueda (sin tildes), filtros por área, universidad (varias), tipo, M2 y favoritos; orden; contador; chips de filtros activos; limpiar. Grilla 1/2/3 columnas. Ficha de carrera con plantilla común (descripción, formación, habilidades, ámbitos laborales, admisión vigente vs. histórica, fuentes). Comparador de hasta 3 carreras (tabla en escritorio, tarjetas por campo en móvil; solo campos con datos). Favoritos en el navegador (`localStorage`, con aviso). Filtros, búsqueda y posición se conservan al abrir una ficha y volver (hash + `sessionStorage`).
+- **Herramientas**: simulador con formulario agrupado, fórmula explicada y resultados en tarjetas en móvil; cuestionario en 4 etapas con barra de progreso y resultados que enlazan a las fichas y explican por qué aparece cada carrera; habilidades con aviso de que no es una evaluación psicométrica; "Más allá del título" con fichas de ámbitos de desempeño por área.
+- **Datos nuevos expuestos (sin datos inventados)**: `build_plataforma.py` agrega a cada programa `especialidades`, `fuentes_programa`, `perfiles` (enlaces a perfiles de egreso ya revisados) y `plan_comun_detalle`; `build_oportunidades.py` agrega `ambitos` desde áreas y familias existentes.
+- **QA**: se compararon con la versión 0.7.1 los resultados del simulador (4 juegos de puntajes × 52 carreras) y del cuestionario (3 juegos de respuestas): idénticos. Sin enlaces rotos, sin desbordes a 375/667/820/1280 px, navegación por teclado y menú móvil probados, 52 fichas revisadas en móvil.
 
 ## Cómo regenerar
     python3 scripts/build_inventario.py

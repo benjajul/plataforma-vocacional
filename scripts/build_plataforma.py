@@ -61,6 +61,12 @@ def main():
     familias_prog["uai-ingenieria-comercial"] = {"comercial"}
 
     pcs = {p["programa_id"]: p for p in pc["planes_comunes"]}
+    perfiles_de = {}
+    for f in hab["familias"]:
+        for c in f["carreras"]:
+            key = c["salida_de"] or c["id"]
+            if c.get("url") and all(q["url"] != c["url"] or q["nombre"] != c["nombre"] for q in perfiles_de.get(key, [])):
+                perfiles_de.setdefault(key, []).append({"nombre": c["nombre"], "url": c["url"], "tipo": c.get("tipo_fuente")})
     programas = []
     for x in inv["programas"]:
         if x["en_alcance"] != "si" or x["universidad_id"] not in FOCO:
@@ -85,9 +91,15 @@ def main():
             "empleo": (empleo.programa(x["id"]) if x["id"] not in pcs
                        else empleo.resumen_plan([sal.get("empleo") for sal in pcs[x["id"]]["salidas"]])),
             "nota": x["nota"],
+            # v0.8 (ficha de carrera): datos ya existentes en inventario, planes comunes y perfiles; solo se exponen.
+            "especialidades": x.get("especialidades") or [],
+            "fuentes_programa": [inv["fuentes"][k] for k in x.get("fuentes", []) if k in inv["fuentes"]],
+            "perfiles": perfiles_de.get(x["id"], []),
+            "plan_comun_detalle": ({"duracion_total": pcs[x["id"]].get("duracion_total"), "grado_intermedio": pcs[x["id"]].get("grado_intermedio"),
+                                    "duracion_plan_comun_semestres": pcs[x["id"]].get("duracion_plan_comun_semestres")} if x["id"] in pcs else None),
         })
     out = {
-        "version": "0.6", "consultado": "2026-11-08",
+        "version": "0.8", "consultado": "2026-11-08",
         "bases": {"ponderaciones": "Oferta Definitiva DEMRE, Admisión 2027 (24-09-2026)",
                   "cortes": "Admisión 2026 (último proceso con resultados publicados)"},
         "universidades": {k: v for k, v in inv["universidades"].items() if k in FOCO}, "foco": FOCO,
